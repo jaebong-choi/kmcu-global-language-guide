@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>글로벌 프로그램 귀국생 공인어학시험(영어·일본어) 비교 및 독학 가이드 · 계명문화대학교</title>
+  <title>공인 어학시험 비교 및 독학 안내 · 계명문화대학교</title>
 
-  <!-- 웹폰트: Pretendard Variable (기본 한글·영문) 및 Noto Sans JP (일본어 표기 보조) -->
+  <!-- 웹폰트: Pretendard Variable (한글) 및 Noto Sans JP (일본어 표기 보조) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,22 +14,21 @@
 
   <style>
     /* =========================================================
-       DESIGN.md 기반 디자인 토큰 및 기본 초기화
+       DESIGN.md 기반 Apple HIG 8pt 그리드 · SF 옵티컬 토큰
        ========================================================= */
     :root {
       --bg-canvas: #FFFFFF;
-      --bg-surface: #F7F7F5;
-      --ink-primary: #191919;
-      --ink-secondary: #3E4A52;
-      --ink-muted: #6B7280;
-      --border-hairline: #E5E4E0;
-      --border-strong: #191919;
+      --bg-grouped: #F5F5F7;
+      --ink-primary: #1D1D1F;
+      --ink-secondary: #515154;
+      --ink-muted: #6E6E73;
+      --separator: #D2D2D7;
+      --separator-light: #E8E8ED;
       --accent-primary: #C8102E;
-      --accent-hover: #A50D26;
       --accent-soft: #FDF2F4;
-      --bar-neutral: #3E4A52;
-      --radius-base: 4px;
-      --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans JP", "Malgun Gothic", sans-serif;
+      --radius-base: 8px;
+      --ease-apple: cubic-bezier(0.32, 0.72, 0, 1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans JP", "Malgun Gothic", sans-serif;
     }
 
     *, *::before, *::after {
@@ -42,8 +41,8 @@
       background-color: var(--bg-canvas);
       color: var(--ink-primary);
       font-family: var(--font-sans);
-      font-size: 16.5px;
-      line-height: 1.72;
+      font-size: 16px;
+      line-height: 1.65;
       letter-spacing: -0.005em;
       word-break: keep-all;
       overflow-wrap: break-word;
@@ -61,9 +60,9 @@
     a {
       color: var(--ink-primary);
       text-decoration: underline;
-      text-decoration-color: #C7C6C1;
+      text-decoration-color: var(--separator);
       text-underline-offset: 4px;
-      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+      transition: color 0.16s ease, text-decoration-color 0.16s ease;
     }
 
     a:hover {
@@ -75,252 +74,57 @@
       font-family: var(--font-sans);
     }
 
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
     .tabular {
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .jp {
       font-family: "Noto Sans JP", var(--font-sans);
     }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      border: 0;
-    }
-
     /* =========================================================
-       모바일·태블릿 상단 고정 가로 내비게이션
+       단일 중앙 컨테이너 (980px · 8pt 간격 그리드)
        ========================================================= */
-    .mobile-nav {
-      display: none;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background-color: var(--bg-canvas);
-      border-bottom: 1px solid var(--border-hairline);
-      padding: 0 18px;
-      overflow-x: auto;
-      white-space: nowrap;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .mobile-nav-inner {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      height: 48px;
-    }
-
-    .mobile-nav a {
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      text-decoration: none;
-      padding: 12px 0;
-      border-bottom: 2px solid transparent;
-    }
-
-    .mobile-nav a.active {
-      color: var(--ink-primary);
-      font-weight: 700;
-      border-bottom-color: var(--accent-primary);
-    }
-
-    /* =========================================================
-       2단 문서 레이아웃 셸 (좌측 고정 목차 + 우측 본문)
-       ========================================================= */
-    .report-shell {
-      max-width: 1120px;
+    .page-container {
+      max-width: 980px;
       margin: 0 auto;
-      padding: 0 32px;
-      display: grid;
-      grid-template-columns: 236px minmax(0, 830px);
-      gap: 54px;
-      align-items: start;
+      padding: 0 24px;
     }
 
-    /* 좌측 고정 목차 레일 */
-    .toc-rail {
-      position: sticky;
-      top: 36px;
-      padding-top: 8px;
-      padding-bottom: 32px;
-    }
-
-    .toc-brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .symbol-img {
-      height: 36px;
-      width: auto;
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .symbol-fallback {
-      display: none;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .toc-brand-meta {
-      font-size: 12px;
-      line-height: 1.42;
-      color: var(--ink-muted);
-    }
-
-    .toc-brand-meta strong {
-      display: block;
-      font-size: 13px;
-      color: var(--ink-primary);
-      font-weight: 700;
-    }
-
-    .toc-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin: 0 0 12px 0;
-    }
-
-    .toc-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      border-left: 1px solid var(--border-hairline);
-    }
-
-    .toc-list li {
-      margin: 0;
-    }
-
-    .toc-link {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      padding: 7px 0 7px 14px;
-      margin-left: -1px;
-      border-left: 2px solid transparent;
-      font-size: 13.5px;
-      line-height: 1.45;
-      color: var(--ink-secondary);
-      text-decoration: none;
-    }
-
-    .toc-link:hover {
-      color: var(--ink-primary);
-    }
-
-    .toc-link.active {
-      color: var(--ink-primary);
-      font-weight: 700;
-      border-left-color: var(--accent-primary);
-    }
-
-    .toc-num {
-      flex-shrink: 0;
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .toc-actions {
-      margin-top: 24px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border-hairline);
-    }
-
-    /* 버튼 공통: 단일 모서리 반경 4px */
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background-color: var(--accent-primary);
-      color: #FFFFFF;
-      border: 1px solid var(--accent-primary);
-      border-radius: var(--radius-base);
-      padding: 11px 20px;
-      font-size: 14.5px;
-      font-weight: 600;
-      line-height: 1.3;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: #FFFFFF;
-    }
-
-    .btn-hairline {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      appearance: none;
+    /* 상단 헤더 바 */
+    .top-bar {
+      border-bottom: 1px solid var(--separator-light);
       background-color: var(--bg-canvas);
-      color: var(--ink-primary);
-      border: 1px solid var(--ink-primary);
-      border-radius: var(--radius-base);
-      padding: 8px 14px;
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.3;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .btn-hairline:hover {
-      background-color: var(--ink-primary);
-      color: var(--bg-canvas);
-    }
-
-    /* 본문 컬럼 */
-    .editorial-main {
-      min-width: 0;
-      padding-top: 36px;
-      padding-bottom: 64px;
-    }
-
-    /* =========================================================
-       표제부 (Masthead)
-       ========================================================= */
-    .masthead {
-      padding-bottom: 36px;
-    }
-
-    .masthead-meta-bar {
+    .top-bar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 56px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding-bottom: 18px;
     }
 
-    .wordmark-wrap {
+    .brand-lockup {
       display: flex;
       align-items: center;
+      gap: 12px;
+      min-width: 0;
     }
 
     .wordmark-img {
-      height: 32px;
+      height: 26px;
       width: auto;
       display: block;
     }
@@ -329,363 +133,164 @@
       display: none;
       font-size: 14px;
       font-weight: 700;
-      color: var(--ink-secondary);
-    }
-
-    .masthead-meta-right {
-      text-align: right;
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .masthead-meta-right strong {
-      display: block;
       color: var(--ink-primary);
-      font-weight: 600;
     }
 
-    .major-rule {
-      border: 0;
-      border-top: 2px solid var(--border-strong);
-      margin: 0 0 28px 0;
+    .brand-divider {
+      width: 1px;
+      height: 16px;
+      background-color: var(--separator);
+      flex-shrink: 0;
     }
 
-    .doc-kicker {
+    .brand-label {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 14px;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      border: 1px solid var(--separator);
+      border-radius: var(--radius-base);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+    }
+
+    /* =========================================================
+       히어로 및 Apple 스타일 슬라이딩 세그먼트 컨트롤
+       ========================================================= */
+    .hero {
+      padding: 48px 0 32px 0;
+    }
+
+    .hero-eyebrow {
       font-size: 13px;
       font-weight: 600;
       color: var(--accent-primary);
       margin: 0 0 8px 0;
-    }
-
-    .doc-title {
-      font-size: 32px;
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: -0.025em;
-      color: var(--ink-primary);
-      margin: 0 0 14px 0;
-    }
-
-    .doc-subtitle {
-      font-size: 16.5px;
-      line-height: 1.72;
-      color: var(--ink-secondary);
-      margin: 0 0 24px 0;
-      max-width: 740px;
-    }
-
-    .masthead-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 30px;
-    }
-
-    .masthead-cta-note {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-    }
-
-    /* 4칸 KPI 요약 스트립 */
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-top: 1px solid var(--border-hairline);
-      border-bottom: 1px solid var(--border-hairline);
-      padding: 18px 0;
-    }
-
-    .kpi-item {
-      padding: 0 16px;
-      border-right: 1px solid var(--border-hairline);
-    }
-
-    .kpi-item:first-child {
-      padding-left: 0;
-    }
-
-    .kpi-item:last-child {
-      padding-right: 0;
-      border-right: none;
-    }
-
-    .kpi-label {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin: 0 0 5px 0;
-    }
-
-    .kpi-value {
-      font-size: 18.5px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink-primary);
-      margin: 0 0 4px 0;
-      line-height: 1.3;
       font-variant-numeric: tabular-nums;
     }
 
-    .kpi-value.accent {
-      color: var(--accent-primary);
+    .hero-title {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+      margin: 0 0 12px 0;
     }
 
-    .kpi-sub {
-      font-size: 12.5px;
-      line-height: 1.45;
+    .hero-subtitle {
+      font-size: 16.5px;
+      line-height: 1.6;
       color: var(--ink-secondary);
-      margin: 0;
+      margin: 0 0 28px 0;
+    }
+
+    /* 언어 전환 세그먼트 컨트롤 (최소 높이 44px, transform 슬라이딩) */
+    .segmented-control {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 4px;
+      background-color: var(--bg-grouped);
+      border-radius: var(--radius-base);
+      border: 1px solid var(--separator-light);
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .segmented-thumb {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      height: calc(100% - 8px);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--separator);
+      border-radius: calc(var(--radius-base) - 2px);
+      transform: translateX(0);
+      transition: transform 0.32s var(--ease-apple);
+      pointer-events: none;
+    }
+
+    .segmented-control[data-active="jp"] .segmented-thumb {
+      transform: translateX(100%);
+    }
+
+    .segmented-btn {
+      position: relative;
+      z-index: 1;
+      appearance: none;
+      background: transparent;
+      border: none;
+      min-height: 40px;
+      padding: 8px 16px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      border-radius: calc(var(--radius-base) - 2px);
+      transition: color 0.2s ease;
+    }
+
+    .segmented-btn.active {
+      color: var(--ink-primary);
+      font-weight: 700;
     }
 
     /* =========================================================
-       공통 섹션 헤더
+       공통 섹션 레이아웃 (8pt 간격 리듬)
        ========================================================= */
-    .report-section {
-      padding: 44px 0;
-      border-top: 1px solid var(--border-hairline);
-      scroll-margin-top: 24px;
+    .guide-section {
+      padding: 32px 0;
+      border-top: 1px solid var(--separator-light);
     }
 
-    .section-kicker {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent-primary);
-      margin: 0 0 6px 0;
-      font-variant-numeric: tabular-nums;
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 16px;
+      margin-bottom: 16px;
     }
 
     .section-title {
       font-size: 22px;
       font-weight: 700;
-      line-height: 1.38;
+      line-height: 1.32;
       letter-spacing: -0.02em;
       color: var(--ink-primary);
-      margin: 0 0 10px 0;
-    }
-
-    .section-lead {
-      font-size: 15.5px;
-      line-height: 1.68;
-      color: var(--ink-secondary);
-      margin: 0 0 26px 0;
-      max-width: 740px;
-    }
-
-    /* =========================================================
-       SECTION 01: 귀국 직후 시기별 2트랙 전환 로드맵
-       ========================================================= */
-    .timeline-table {
-      width: 100%;
-      border-collapse: collapse;
-      border-top: 2px solid var(--border-strong);
-      font-size: 14.5px;
-      line-height: 1.62;
-    }
-
-    .timeline-table thead th {
-      background-color: var(--bg-surface);
-      color: var(--ink-primary);
-      font-weight: 700;
-      text-align: left;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--ink-primary);
-    }
-
-    .timeline-table tbody td {
-      padding: 16px 14px;
-      border-bottom: 1px solid var(--border-hairline);
-      vertical-align: top;
-      color: var(--ink-secondary);
-    }
-
-    .timeline-stage {
-      width: 22%;
-      color: var(--ink-primary);
-    }
-
-    .stage-period {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent-primary);
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 3px;
-    }
-
-    .stage-name {
-      display: block;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .track-exam {
-      display: block;
-      font-weight: 700;
-      color: var(--ink-primary);
-      margin-bottom: 4px;
-    }
-
-    .timeline-note {
-      margin: 16px 0 0 0;
-      padding: 12px 16px;
-      background-color: var(--bg-surface);
-      border-left: 3px solid var(--ink-secondary);
-      border-radius: var(--radius-base);
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: var(--ink-secondary);
-    }
-
-    /* =========================================================
-       공통 언더라인 탭 / 필터
-       ========================================================= */
-    .underline-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      border-bottom: 1px solid var(--border-hairline);
-      margin-bottom: 22px;
-    }
-
-    .underline-tab {
-      appearance: none;
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      padding: 10px 2px;
-      margin-bottom: -1px;
-      font-size: 14.5px;
-      font-weight: 500;
-      color: var(--ink-secondary);
-      cursor: pointer;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .underline-tab:hover {
-      color: var(--ink-primary);
-    }
-
-    .underline-tab.active {
-      color: var(--ink-primary);
-      font-weight: 700;
-      border-bottom-color: var(--accent-primary);
-    }
-
-    /* =========================================================
-       SECTION 02: 수평 막대 차트 (응시료 · 소요 시간)
-       ========================================================= */
-    .charts-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 36px;
-    }
-
-    .chart-block {
-      border-top: 2px solid var(--border-strong);
-      padding-top: 14px;
-    }
-
-    .chart-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      margin: 0 0 3px 0;
-    }
-
-    .chart-unit {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin: 0 0 18px 0;
-    }
-
-    .bar-list {
-      list-style: none;
       margin: 0;
-      padding: 0;
     }
 
-    .bar-row {
-      margin-bottom: 13px;
-    }
-
-    .bar-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .bar-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      font-size: 13.5px;
-      margin-bottom: 5px;
-    }
-
-    .bar-name {
-      color: var(--ink-primary);
-      font-weight: 500;
-    }
-
-    .bar-name.is-accent {
-      color: var(--accent-primary);
-      font-weight: 700;
-    }
-
-    .bar-lang {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-right: 5px;
-    }
-
-    .bar-val {
-      color: var(--ink-secondary);
+    .section-meta {
       font-size: 13px;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .bar-val.is-accent {
-      color: var(--accent-primary);
-      font-weight: 700;
-    }
-
-    .bar-track {
-      width: 100%;
-      height: 8px;
-      background-color: #EFEFED;
-      border-radius: var(--radius-base);
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      background-color: var(--bar-neutral);
-      border-radius: var(--radius-base);
-    }
-
-    .bar-fill.is-accent {
-      background-color: var(--accent-primary);
-    }
-
-    .chart-note {
-      font-size: 12.5px;
       color: var(--ink-muted);
-      margin: 16px 0 0 0;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-hairline);
-      line-height: 1.55;
+      margin: 0;
+      font-variant-numeric: tabular-nums;
     }
 
     /* =========================================================
-       SECTION 03: 영어 5종 · 일본어 4종 비교 매트릭스
+       표 (Apple 사양 비교표 스타일)
        ========================================================= */
     .table-scroll-hint {
       display: none;
@@ -694,414 +299,196 @@
       margin: 0 0 8px 0;
     }
 
-    .table-scroll {
+    .table-wrap {
       width: 100%;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--separator-light);
+      border-radius: var(--radius-base);
+      background-color: var(--bg-canvas);
     }
 
-    .editorial-table {
+    .spec-table {
       width: 100%;
-      min-width: 780px;
+      min-width: 720px;
       border-collapse: collapse;
-      font-size: 13.5px;
+      font-size: 14px;
       line-height: 1.55;
       font-variant-numeric: tabular-nums;
     }
 
-    .editorial-table thead th {
-      background-color: var(--bg-surface);
+    .spec-table.compact {
+      min-width: 600px;
+    }
+
+    .spec-table thead th {
+      background-color: var(--bg-grouped);
       color: var(--ink-primary);
-      font-weight: 700;
+      font-weight: 600;
+      font-size: 13px;
       text-align: left;
-      padding: 11px 10px;
-      border-top: 2px solid var(--border-strong);
-      border-bottom: 1px solid var(--ink-primary);
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--separator);
       white-space: nowrap;
     }
 
-    .editorial-table tbody td {
-      padding: 13px 10px;
-      border-bottom: 1px solid var(--border-hairline);
+    .spec-table tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--separator-light);
       vertical-align: top;
       color: var(--ink-secondary);
     }
 
-    .editorial-table tbody tr:hover {
-      background-color: #FAF9F7;
+    .spec-table tbody tr:last-child td {
+      border-bottom: none;
     }
 
-    .editorial-table .col-exam {
+    .spec-table tbody tr:hover {
+      background-color: #FAFAFC;
+    }
+
+    .cell-strong {
       color: var(--ink-primary);
       font-weight: 700;
       white-space: nowrap;
     }
 
-    .lang-badge {
+    .cell-accent {
       display: inline-block;
-      padding: 2px 7px;
-      font-size: 11.5px;
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .cell-btn-link {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--separator);
+      text-underline-offset: 4px;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .cell-btn-link:hover {
+      color: var(--accent-primary);
+      text-decoration-color: var(--accent-primary);
+    }
+
+    .section-footnote {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin: 12px 0 0 0;
+    }
+
+    /* =========================================================
+       SECTION 03: 시험별 독학 사이트 및 핵심 공부법 3줄
+       ========================================================= */
+    .exam-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 20px;
+      border-bottom: 1px solid var(--separator-light);
+      margin-bottom: 20px;
+    }
+
+    .exam-tab {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      min-height: 44px;
+      padding: 10px 2px;
+      margin-bottom: -1px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .exam-tab:hover {
+      color: var(--ink-primary);
+    }
+
+    .exam-tab.active {
+      color: var(--ink-primary);
+      font-weight: 700;
+      border-bottom-color: var(--accent-primary);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 12px;
       font-weight: 600;
       border-radius: var(--radius-base);
-      border: 1px solid var(--border-hairline);
-      background-color: var(--bg-surface);
+      background-color: var(--bg-grouped);
       color: var(--ink-secondary);
       white-space: nowrap;
     }
 
-    .lang-badge.is-jp {
+    .tag-pill.is-discount {
       background-color: var(--accent-soft);
-      border-color: #F3C6CE;
       color: var(--accent-primary);
     }
 
-    .fee-highlight {
-      color: var(--accent-primary);
-      font-weight: 600;
+    .study-tips-box {
+      margin-top: 16px;
+      padding: 18px 20px;
+      background-color: var(--bg-grouped);
+      border-radius: var(--radius-base);
+      border: 1px solid var(--separator-light);
     }
 
-    .table-footnote {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin: 12px 0 0 0;
-      line-height: 1.55;
-    }
-
-    /* =========================================================
-       SECTION 04: 3단계 귀국생 맞춤형 시험 선택 진단기
-       ========================================================= */
-    .selector-step {
-      margin-bottom: 22px;
-    }
-
-    .selector-label {
-      font-size: 13.5px;
+    .study-tips-title {
+      font-size: 14px;
       font-weight: 700;
       color: var(--ink-primary);
       margin: 0 0 10px 0;
     }
 
-    .selector-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .selector-grid.cols-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .selector-btn {
-      appearance: none;
-      background-color: var(--bg-canvas);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-base);
-      padding: 12px 14px;
-      text-align: left;
-      font-size: 14px;
-      line-height: 1.42;
+    .study-tips-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+      line-height: 1.62;
       color: var(--ink-secondary);
-      cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
     }
 
-    .selector-btn:hover {
-      border-color: var(--ink-primary);
+    .study-tips-list li {
+      margin-bottom: 6px;
+    }
+
+    .study-tips-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .study-tips-list strong {
       color: var(--ink-primary);
+      font-weight: 600;
     }
 
-    .selector-btn.active {
-      border-color: var(--ink-primary);
-      border-bottom: 2px solid var(--accent-primary);
-      color: var(--ink-primary);
-      font-weight: 700;
-      background-color: var(--bg-surface);
-    }
-
-    .selector-output {
-      margin-top: 24px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-left: 3px solid var(--accent-primary);
-      border-radius: var(--radius-base);
-      padding: 22px 24px;
-    }
-
-    .output-kicker {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent-primary);
-      margin: 0 0 6px 0;
-    }
-
-    .output-header {
+    /* =========================================================
+       SECTION 04: 접수 전 필수 확인 5항목 체크리스트
+       ========================================================= */
+    .checklist-bar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-hairline);
     }
 
-    .output-primary {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink-primary);
-      margin: 0;
-    }
-
-    .output-alt {
+    .checklist-count {
       font-size: 13.5px;
-      color: var(--ink-secondary);
-      margin-left: 10px;
-      font-weight: 500;
-    }
-
-    .output-period {
-      font-size: 13.5px;
-      color: var(--ink-primary);
       font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .output-rationale {
-      font-size: 15px;
-      line-height: 1.68;
-      color: var(--ink-secondary);
-      margin: 0 0 16px 0;
-    }
-
-    .output-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .output-tip {
-      font-size: 13px;
-      color: var(--ink-muted);
-    }
-
-    /* =========================================================
-       SECTION 05 & 06: 시험별 독학 사이트 및 실전 전략 패널
-       ========================================================= */
-    .exam-panel {
-      display: none;
-    }
-
-    .exam-panel.active {
-      display: block;
-    }
-
-    .exam-panel-print-heading {
-      display: none;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      margin: 0 0 14px 0;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--border-strong);
-    }
-
-    .exam-summary-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 24px;
-      padding: 12px 16px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-base);
-      margin-bottom: 24px;
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .exam-summary-bar strong {
-      color: var(--ink-primary);
-      font-weight: 600;
-      margin-right: 4px;
-    }
-
-    .resource-group {
-      margin-bottom: 28px;
-    }
-
-    .resource-group:last-child {
-      margin-bottom: 0;
-    }
-
-    .resource-subheading {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      padding-bottom: 8px;
-      margin: 0 0 12px 0;
-      border-bottom: 1px solid var(--border-strong);
-    }
-
-    .resource-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .resource-item {
-      display: grid;
-      grid-template-columns: 230px minmax(0, 1fr);
-      gap: 16px;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--border-hairline);
-      font-size: 14.5px;
-      line-height: 1.58;
-    }
-
-    .resource-name {
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .resource-tag {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: var(--ink-muted);
-      margin-left: 6px;
-    }
-
-    .resource-desc {
-      color: var(--ink-secondary);
-    }
-
-    .strategy-list {
-      margin: 0;
-      padding-left: 20px;
-      font-size: 15px;
-      line-height: 1.68;
-      color: var(--ink-secondary);
-    }
-
-    .strategy-list li {
-      margin-bottom: 10px;
-      padding-left: 4px;
-    }
-
-    .strategy-list li:last-child {
-      margin-bottom: 0;
-    }
-
-    .strategy-list strong {
-      color: var(--ink-primary);
-    }
-
-    .roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      border-top: 1px solid var(--border-hairline);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .roadmap-col {
-      padding: 16px 20px 16px 0;
-    }
-
-    .roadmap-col:last-child {
-      padding: 16px 0 16px 20px;
-      border-left: 1px solid var(--border-hairline);
-    }
-
-    .roadmap-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent-primary);
-      margin: 0 0 6px 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .roadmap-text {
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: var(--ink-secondary);
-      margin: 0;
-    }
-
-    /* =========================================================
-       SECTION 07: 자주 묻는 질문(FAQ) & 응시 전 필수 체크리스트
-       ========================================================= */
-    .subsection-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      margin: 0 0 14px 0;
-    }
-
-    .faq-list {
-      border-top: 2px solid var(--border-strong);
-      margin-bottom: 40px;
-    }
-
-    .faq-item {
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .faq-item summary {
-      list-style: none;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 15px 0;
-      cursor: pointer;
-      font-size: 15.5px;
-      font-weight: 600;
-      line-height: 1.5;
-      color: var(--ink-primary);
-    }
-
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-item summary::after {
-      content: "+";
-      flex-shrink: 0;
-      font-size: 18px;
-      font-weight: 400;
-      line-height: 1.2;
-      color: var(--ink-muted);
-    }
-
-    .faq-item[open] summary::after {
-      content: "−";
-      color: var(--accent-primary);
-    }
-
-    .faq-answer {
-      padding: 0 0 18px 0;
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--ink-secondary);
-      margin: 0;
-    }
-
-    .checklist-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 12px;
-      border-bottom: 2px solid var(--border-strong);
-      margin-bottom: 4px;
-    }
-
-    .checklist-status {
-      font-size: 14px;
-      font-weight: 700;
       color: var(--ink-primary);
       font-variant-numeric: tabular-nums;
     }
@@ -1110,7 +497,7 @@
       appearance: none;
       background: none;
       border: none;
-      padding: 2px 4px;
+      padding: 4px 0;
       font-size: 13px;
       color: var(--ink-muted);
       text-decoration: underline;
@@ -1122,39 +509,41 @@
       color: var(--accent-primary);
     }
 
-    .checklist-list {
+    .checklist {
       list-style: none;
       margin: 0;
       padding: 0;
+      border-top: 1px solid var(--separator);
     }
 
     .checklist-item {
-      border-bottom: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--separator-light);
     }
 
     .checklist-label {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
-      padding: 14px 0;
+      min-height: 48px;
+      padding: 10px 0;
       cursor: pointer;
-      font-size: 15px;
-      line-height: 1.6;
+      font-size: 14.5px;
+      line-height: 1.55;
       color: var(--ink-primary);
     }
 
     .checklist-box {
       appearance: none;
       -webkit-appearance: none;
-      width: 18px;
-      height: 18px;
-      min-width: 18px;
-      margin-top: 4px;
-      border: 1px solid #9CA3AF;
-      border-radius: var(--radius-base);
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border: 1.5px solid var(--separator);
+      border-radius: calc(var(--radius-base) - 2px);
       background-color: var(--bg-canvas);
       cursor: pointer;
       position: relative;
+      flex-shrink: 0;
     }
 
     .checklist-box:checked {
@@ -1165,12 +554,12 @@
     .checklist-box:checked::after {
       content: "";
       position: absolute;
-      left: 5px;
+      left: 6px;
       top: 2px;
       width: 5px;
-      height: 9px;
+      height: 10px;
       border: solid #FFFFFF;
-      border-width: 0 1.8px 1.8px 0;
+      border-width: 0 2px 2px 0;
       transform: rotate(45deg);
     }
 
@@ -1180,296 +569,202 @@
     }
 
     /* =========================================================
-       푸터 (Colophon)
+       심플 푸터
        ========================================================= */
-    .colophon {
-      margin-top: 32px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border-strong);
+    .site-footer {
+      border-top: 1px solid var(--separator);
+      margin-top: 16px;
+      padding: 24px 0 48px 0;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
 
-    .colophon-left {
+    .footer-brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .colophon-text {
-      font-size: 13px;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-    }
-
-    .colophon-text strong {
+    .symbol-img {
+      height: 28px;
+      width: auto;
       display: block;
-      color: var(--ink-primary);
-      font-weight: 700;
+      flex-shrink: 0;
     }
 
-    .colophon-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
+    .symbol-fallback {
+      display: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .footer-copy strong {
+      color: var(--ink-primary);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .footer-date {
       font-size: 13px;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
     }
 
+    /* 인쇄 전용 전체 뷰 컨테이너 (화면에서는 숨김) */
+    .print-only-container {
+      display: none;
+    }
+
     /* =========================================================
-       반응형 (태블릿 <= 960px, 모바일 <= 640px)
+       반응형 (태블릿 <= 768px, 모바일 <= 640px)
        ========================================================= */
-    @media (max-width: 960px) {
-      .mobile-nav {
-        display: block;
-      }
-
-      .report-shell {
-        grid-template-columns: 1fr;
-        gap: 0;
-        padding: 0 24px;
-      }
-
-      .toc-rail {
-        display: none;
-      }
-
-      .editorial-main {
-        padding-top: 24px;
-        padding-bottom: 48px;
-      }
-
-      .wordmark-img {
-        height: 26px;
-      }
-
-      .doc-title {
-        font-size: 27px;
-      }
-
-      .kpi-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px 0;
-      }
-
-      .kpi-item:nth-child(2) {
-        border-right: none;
-        padding-right: 0;
-      }
-
-      .kpi-item:nth-child(3) {
-        padding-left: 0;
-        padding-top: 14px;
-        border-top: 1px solid var(--border-hairline);
-      }
-
-      .kpi-item:nth-child(4) {
-        padding-top: 14px;
-        border-top: 1px solid var(--border-hairline);
-      }
-
-      .charts-grid {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
+    @media (max-width: 768px) {
       .table-scroll-hint {
         display: block;
       }
 
-      .selector-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .hero {
+        padding: 32px 0 24px 0;
       }
 
-      .resource-item {
-        grid-template-columns: 1fr;
-        gap: 4px;
-      }
-
-      .roadmap-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .roadmap-col {
-        padding: 14px 0;
-      }
-
-      .roadmap-col:last-child {
-        padding: 14px 0;
-        border-left: none;
-        border-top: 1px solid var(--border-hairline);
+      .hero-title {
+        font-size: 30px;
       }
     }
 
     @media (max-width: 640px) {
       html {
-        font-size: 16px;
+        font-size: 15.5px;
       }
 
-      .report-shell {
-        padding: 0 18px;
-      }
-
-      .masthead-meta-bar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-      }
-
-      .masthead-meta-right {
-        text-align: left;
+      .page-container,
+      .top-bar-inner {
+        padding: 0 16px;
       }
 
       .wordmark-img {
-        height: 24px;
+        height: 22px;
       }
 
-      .doc-title {
-        font-size: 24px;
+      .brand-divider,
+      .brand-label {
+        display: none;
       }
 
-      .kpi-value {
-        font-size: 16.5px;
+      .btn-outline {
+        min-height: 40px;
+        padding: 0 12px;
+      }
+
+      .hero-title {
+        font-size: 26px;
+      }
+
+      .hero-subtitle {
+        font-size: 15px;
+      }
+
+      .segmented-control {
+        max-width: 100%;
+      }
+
+      .segmented-btn {
+        min-height: 44px;
+        font-size: 14px;
+        padding: 8px 10px;
       }
 
       .section-title {
         font-size: 19px;
       }
 
-      .timeline-table thead {
-        display: none;
+      .study-tips-box {
+        padding: 16px;
       }
+    }
 
-      .timeline-table,
-      .timeline-table tbody,
-      .timeline-table tr,
-      .timeline-table td {
-        display: block;
-        width: 100%;
+    /* 접근성: 동작 축소 선호 사용자 대응 */
+    @media (prefers-reduced-motion: reduce) {
+      .segmented-thumb {
+        transition: none;
       }
-
-      .timeline-table tr {
-        padding: 14px 0;
-        border-bottom: 1px solid var(--border-hairline);
-      }
-
-      .timeline-table tbody td {
-        padding: 6px 0;
-        border-bottom: none;
-      }
-
-      .timeline-stage {
-        width: 100%;
-      }
-
-      .timeline-table td[data-label]::before {
-        content: attr(data-label);
-        display: block;
-        font-size: 12px;
-        font-weight: 700;
-        color: var(--ink-muted);
-        margin-bottom: 3px;
-      }
-
-      .selector-grid,
-      .selector-grid.cols-2 {
-        grid-template-columns: 1fr;
-      }
-
-      .selector-output {
-        padding: 18px 16px;
-      }
-
-      .underline-tabs {
-        gap: 14px;
+      html {
+        scroll-behavior: auto;
       }
     }
 
     /* =========================================================
-       인쇄 / A4 PDF 최적화
+       A4 인쇄 / PDF 최적화 (영어·일본어 전체 출력)
        ========================================================= */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 15mm 15mm 16mm 15mm;
+        margin: 14mm 14mm 16mm 14mm;
       }
 
       html, body {
         font-size: 9.5pt;
-        line-height: 1.55;
+        line-height: 1.5;
         background: #FFFFFF !important;
-        color: #191919 !important;
+        color: #1D1D1F !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
 
-      .toc-rail,
-      .mobile-nav,
-      .no-print {
+      .no-print,
+      .screen-only {
         display: none !important;
       }
 
-      .report-shell {
-        display: block;
+      .print-only-container {
+        display: block !important;
+      }
+
+      .page-container {
         max-width: 100%;
         padding: 0;
       }
 
-      .editorial-main {
-        padding: 0;
+      .hero {
+        padding: 16px 0 12px 0;
       }
 
-      .report-section {
-        padding: 18px 0;
+      .hero-title {
+        font-size: 18pt;
       }
 
-      .doc-title {
-        font-size: 19pt;
+      .guide-section {
+        padding: 14px 0;
       }
 
-      .section-title {
-        font-size: 13.5pt;
-      }
-
-      .table-scroll {
+      .table-wrap {
         overflow: visible !important;
       }
 
-      .editorial-table {
-        min-width: 0;
+      .spec-table {
+        min-width: 0 !important;
         width: 100%;
-        font-size: 8pt;
+        font-size: 8.2pt;
       }
 
-      .editorial-table,
-      .timeline-table,
-      .selector-output,
-      .chart-block,
-      .resource-group,
-      .roadmap-grid,
-      .faq-item {
+      .table-wrap,
+      .study-tips-box {
         break-inside: avoid;
         page-break-inside: avoid;
       }
 
-      /* 인쇄 시 영어 5종·일본어 4종 독학 탭 모두 펼침 */
-      .exam-panel {
-        display: block !important;
-        margin-bottom: 20px;
-        padding-top: 12px;
-        border-top: 1px solid var(--border-hairline);
-      }
-
-      .exam-panel-print-heading {
-        display: block !important;
-      }
-
       a {
-        color: #191919 !important;
+        color: #1D1D1F !important;
         text-decoration: none !important;
       }
     }
@@ -1477,23 +772,139 @@
 </head>
 <body>
 
-  <!-- 모바일·태블릿 상단 섹션 이동 바 -->
-  <nav class="mobile-nav no-print" aria-label="모바일 섹션 이동">
-    <div class="mobile-nav-inner">
-      <a href="#sec-01" class="mobile-toc-link active">01 귀국 로드맵</a>
-      <a href="#sec-02" class="mobile-toc-link">02 비용·시간</a>
-      <a href="#sec-03" class="mobile-toc-link">03 9종 비교표</a>
-      <a href="#sec-04" class="mobile-toc-link">04 시험 진단</a>
-      <a href="#sec-05" class="mobile-toc-link">05 영어 독학</a>
-      <a href="#sec-06" class="mobile-toc-link">06 일본어 독학</a>
-      <a href="#sec-07" class="mobile-toc-link">07 FAQ·점검표</a>
+  <!-- 상단 헤더 바 -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-lockup">
+        <img
+          src="./assets/kmcu-wordmark.png"
+          alt="계명문화대학교 워드마크"
+          class="wordmark-img"
+          onerror="handleLogoFallback(this)"
+        />
+        <span class="wordmark-fallback">KEIMYUNG COLLEGE UNIVERSITY</span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-label">공인 어학시험 안내</span>
+      </div>
+      <button type="button" class="btn-outline no-print" onclick="window.print()">
+        인쇄 / PDF
+      </button>
     </div>
-  </nav>
+  </header>
 
-  <div class="report-shell">
-    <!-- 데스크톱 좌측 고정 목차 레일 -->
-    <aside class="toc-rail no-print" aria-label="문서 목차">
-      <div class="toc-brand">
+  <main class="page-container">
+
+    <!-- 히어로 및 언어 전환 세그먼트 컨트롤 -->
+    <section class="hero">
+      <p class="hero-eyebrow">계명문화대학교 어학 안내 · 2026 기준</p>
+      <h1 class="hero-title">공인 어학시험 비교 및 독학 안내</h1>
+      <p class="hero-subtitle">목적에 맞는 시험을 고르고, 응시료 할인과 무료 독학 사이트만 빠르게 확인하세요.</p>
+
+      <div class="segmented-control no-print" id="lang-switch" data-active="en" role="tablist" aria-label="언어 선택">
+        <div class="segmented-thumb" aria-hidden="true"></div>
+        <button type="button" class="segmented-btn active" role="tab" aria-selected="true" data-lang="en">영어 시험 5종</button>
+        <button type="button" class="segmented-btn" role="tab" aria-selected="false" data-lang="jp">일본어 시험 4종</button>
+      </div>
+    </section>
+
+    <!-- 화면 표시용 동적 섹션 (선택 언어 기준) -->
+    <div class="screen-only">
+
+      <!-- SECTION 01: 시험별 핵심 비교표 -->
+      <section class="guide-section" id="sec-compare">
+        <div class="section-head">
+          <h2 class="section-title" id="compare-title">영어 시험 5종 핵심 비교</h2>
+          <p class="section-meta">2026년 12월 정기 접수 기준</p>
+        </div>
+
+        <p class="table-scroll-hint">표를 좌우로 밀어 전체 항목을 확인하세요.</p>
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>시험명</th>
+                <th>평가 영역</th>
+                <th>방식 · 시간</th>
+                <th>점수 · 등급</th>
+                <th>응시료 (2026)</th>
+                <th>유효기간 · 주기</th>
+                <th>주요 용도</th>
+              </tr>
+            </thead>
+            <tbody id="compare-tbody">
+              <!-- JS 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+        <p class="section-footnote" id="compare-footnote"></p>
+      </section>
+
+      <!-- SECTION 02: 목적별 빠른 선택표 -->
+      <section class="guide-section" id="sec-pick">
+        <div class="section-head">
+          <h2 class="section-title">목적별 빠른 선택</h2>
+          <p class="section-meta">시험명을 누르면 아래 독학 탭으로 이동합니다</p>
+        </div>
+
+        <p class="table-scroll-hint">표를 좌우로 밀어 확인하세요.</p>
+        <div class="table-wrap">
+          <table class="spec-table compact">
+            <thead>
+              <tr>
+                <th>응시 목적</th>
+                <th>추천 시험</th>
+                <th>권장 기간</th>
+                <th>선택 기준</th>
+              </tr>
+            </thead>
+            <tbody id="pick-tbody">
+              <!-- JS 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 03: 시험별 독학 사이트 및 핵심 공부법 -->
+      <section class="guide-section" id="sec-study">
+        <div class="section-head">
+          <h2 class="section-title">시험별 독학 사이트 및 공부법</h2>
+          <p class="section-meta" id="study-meta">무료 채널 · 핵심 요령 3가지</p>
+        </div>
+
+        <div class="exam-tabs" id="exam-tabs" role="tablist" aria-label="시험별 독학 탭">
+          <!-- JS 렌더링 -->
+        </div>
+
+        <div id="study-panel">
+          <!-- JS 렌더링 -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 인쇄 전용 전체 뷰 (영어 + 일본어 모두 출력) -->
+    <div class="print-only-container" id="print-container"></div>
+
+    <!-- SECTION 04: 접수 전 필수 확인 5항목 -->
+    <section class="guide-section" id="sec-check">
+      <div class="section-head">
+        <h2 class="section-title">접수 전 필수 확인</h2>
+        <p class="section-meta">브라우저에 자동 저장</p>
+      </div>
+
+      <div class="checklist-bar">
+        <span class="checklist-count" id="checklist-count">완료 0 / 5</span>
+        <button type="button" class="checklist-reset no-print" id="checklist-reset">초기화</button>
+      </div>
+
+      <ul class="checklist" id="checklist">
+        <!-- JS 렌더링 -->
+      </ul>
+    </section>
+
+    <!-- 심플 푸터 -->
+    <footer class="site-footer">
+      <div class="footer-brand">
         <img
           src="./assets/kmcu-symbol.png"
           alt="계명문화대학교 심볼마크"
@@ -1501,611 +912,347 @@
           onerror="handleLogoFallback(this)"
         />
         <span class="symbol-fallback">KMCU</span>
-        <div class="toc-brand-meta">
-          <strong>계명문화대학교</strong>
-          글로벌 사후 어학 가이드
+        <div class="footer-copy">
+          <strong>계명문화대학교 공인 어학시험 안내</strong>
+          응시료 및 규정은 접수 전 각 공식 사이트에서 재확인 바랍니다.
         </div>
       </div>
+      <span class="footer-date">2026.12</span>
+    </footer>
 
-      <p class="toc-label">Contents</p>
-      <ul class="toc-list">
-        <li><a href="#sec-01" class="toc-link active"><span class="toc-num">01</span>귀국 후 전환 로드맵</a></li>
-        <li><a href="#sec-02" class="toc-link"><span class="toc-num">02</span>응시료·시간 비교</a></li>
-        <li><a href="#sec-03" class="toc-link"><span class="toc-num">03</span>영어·일본어 9종 매트릭스</a></li>
-        <li><a href="#sec-04" class="toc-link"><span class="toc-num">04</span>목적별 시험 진단</a></li>
-        <li><a href="#sec-05" class="toc-link"><span class="toc-num">05</span>영어 5종 독학 전략</a></li>
-        <li><a href="#sec-06" class="toc-link"><span class="toc-num">06</span>일본어 4종 독학 전략</a></li>
-        <li><a href="#sec-07" class="toc-link"><span class="toc-num">07</span>FAQ 및 응시 점검표</a></li>
-      </ul>
-
-      <div class="toc-actions">
-        <button type="button" class="btn-hairline" onclick="window.print()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
-          인쇄 / PDF 저장
-        </button>
-      </div>
-    </aside>
-
-    <!-- 우측 메인 본문 컬럼 -->
-    <main class="editorial-main">
-
-      <!-- 표제부 (Masthead) -->
-      <header class="masthead">
-        <div class="masthead-meta-bar">
-          <div class="wordmark-wrap">
-            <img
-              src="./assets/kmcu-wordmark.png"
-              alt="계명문화대학교 워드마크"
-              class="wordmark-img"
-              onerror="handleLogoFallback(this)"
-            />
-            <span class="wordmark-fallback">KEIMYUNG COLLEGE UNIVERSITY</span>
-          </div>
-          <div class="masthead-meta-right">
-            <strong>글로벌 프로그램 사후 어학 안내</strong>
-            2026년 12월 현행 기준
-          </div>
-        </div>
-
-        <hr class="major-rule" />
-
-        <p class="doc-kicker">파란사다리 · 글로벌 현장학습 · 국외어학연수(SAP) 귀국 재학생 대상</p>
-        <h1 class="doc-title">글로벌 프로그램 귀국생을 위한<br>공인어학시험 비교 및 독학 가이드</h1>
-        <p class="doc-subtitle">
-          해외 연수와 현장학습에서 익힌 청해·회화 감각을 공인 성적으로 연결하도록 영어 5종과 일본어 4종 시험의 차이점, 2026년 기준 응시료·할인 제도, 검증된 무료 독학 채널을 정리했습니다.
-        </p>
-
-        <!-- 페이지 내 유일한 메인 행동 버튼 (Primary CTA) -->
-        <div class="masthead-cta-row no-print">
-          <a href="#sec-04" class="btn-primary">
-            내 목적에 맞는 시험 진단하기
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
-          </a>
-          <span class="masthead-cta-note">언어·목표·학습 성향 3단계 선택으로 추천 시험 확인</span>
-        </div>
-
-        <!-- 핵심 수치 4칸 스트립 -->
-        <div class="kpi-strip tabular">
-          <div class="kpi-item">
-            <p class="kpi-label">수록 시험</p>
-            <p class="kpi-value"><span style="white-space:nowrap;">영어 5종</span> · <span style="white-space:nowrap;">일본어 4종</span></p>
-            <p class="kpi-sub">말하기 · 독해 · 유학 전 영역</p>
-          </div>
-          <div class="kpi-item">
-            <p class="kpi-label">귀국 후 권장 응시</p>
-            <p class="kpi-value">4 ~ 8주 이내</p>
-            <p class="kpi-sub">현지 회화·청해 감각 유지기</p>
-          </div>
-          <div class="kpi-item">
-            <p class="kpi-label">대학연합 OPIc</p>
-            <p class="kpi-value accent">69,000원</p>
-            <p class="kpi-sub">영어·일본어 공통, 연 1회</p>
-          </div>
-          <div class="kpi-item">
-            <p class="kpi-label">성적 유효기간</p>
-            <p class="kpi-value">2년 (JLPT 영구)</p>
-            <p class="kpi-sub">채용처별 인정 기한 별도 확인</p>
-          </div>
-        </div>
-      </header>
-
-      <!-- SECTION 01: 귀국 직후 시기별 전환 로드맵 -->
-      <section id="sec-01" class="report-section">
-        <p class="section-kicker">Section 01</p>
-        <h2 class="section-title">귀국 직후 시기별 어학 성적 전환 로드맵</h2>
-        <p class="section-lead">
-          해외에서 체득한 말하기와 듣기 감각은 귀국 후 두 달이 지나면 빠르게 무뎌집니다. 연수 권역과 다음 목표에 맞춰 말하기 등급부터 확보한 뒤 정량 점수나 유학·급수 자격으로 넓혀 가는 순서가 효율적입니다.
-        </p>
-
-        <table class="timeline-table">
-          <thead>
-            <tr>
-              <th>귀국 후 시기</th>
-              <th>영어권 연수 귀국생 (영미·오세아니아)</th>
-              <th>일본 연수·교류 귀국생</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="timeline-stage">
-                <span class="stage-period">귀국 후 1 ~ 4주</span>
-                <span class="stage-name">말하기 감각 등급화</span>
-              </td>
-              <td data-label="영어권 연수 귀국생">
-                <span class="track-exam">OPIc 또는 TOEIC Speaking</span>
-                현지에서 자주 쓴 일상 표현과 연수 경험이 생생할 때 응시합니다. 대학연합 OPIc(69,000원)를 활용하면 비용 부담을 줄여 빠르게 등급을 확보합니다.
-              </td>
-              <td data-label="일본 연수·교류 귀국생">
-                <span class="track-exam">OPIc 일본어 또는 SJPT</span>
-                상시 응시 가능한 OPIc 일본어(대학연합 69,000원 적용)나 파트별 평가인 SJPT로 귀국 직후 회화 실력을 먼저 공인 등급으로 남깁니다.
-              </td>
-            </tr>
-            <tr>
-              <td class="timeline-stage">
-                <span class="stage-period">귀국 후 4 ~ 8주</span>
-                <span class="stage-name">정기 객관식 점수 확보</span>
-              </td>
-              <td data-label="영어권 연수 귀국생">
-                <span class="track-exam">TOEIC (LC · RC)</span>
-                교내 사후 어학 검증, 비교과 마일리지(COMPass K), 국내 취업 서류 기본 요건으로 활용합니다. 귀국 후 청해(LC) 강점을 유지한 채 RC 시간 배분을 다듬습니다.
-              </td>
-              <td data-label="일본 연수·교류 귀국생">
-                <span class="track-exam">JPT (청해 · 독해)</span>
-                연 2회뿐인 JLPT 일정과 시기가 맞지 않을 때 매월 1~2회 시행되는 JPT로 공백 없이 성적을 제출합니다. 협약 대학 전용 링크 할인(41,000원) 여부를 확인합니다.
-              </td>
-            </tr>
-            <tr>
-              <td class="timeline-stage">
-                <span class="stage-period">귀국 후 8 ~ 16주</span>
-                <span class="stage-name">후속 파견 · 유학 · 심화</span>
-              </td>
-              <td data-label="영어권 연수 귀국생">
-                <span class="track-exam">IELTS 또는 TOEFL iBT</span>
-                차기 교환학생, 전문대학 글로벌 현장학습, K-Move스쿨, 영미권 정규 진학을 준비한다면 4영역 학술 평가에 맞춰 2~3개월 이상 집중 대비합니다.
-              </td>
-              <td data-label="일본 연수·교류 귀국생">
-                <span class="track-exam">JLPT (N3 · N2 · N1)</span>
-                일본 대학 진학·현지 취업의 표준 자격입니다. 매년 7월과 12월 첫째 일요일 연 2회만 시행하므로 접수 마감(보통 4월·9월)을 미리 달력에 표시합니다.
-              </td>
-            </tr>
-          </tbody>
-        </table>
-
-        <p class="timeline-note">
-          참고: 참여한 사업(파란사다리, 글로벌 현장학습, 교내 SAP 등)에 따라 사후 어학 시험 응시 의무와 인정 시험 종류가 다릅니다. 접수 전 교내 국제처(국제교류팀) 또는 소속 학과 공지사항에서 해당 학년도 인정 기준을 먼저 확인하시기 바랍니다.
-        </p>
-      </section>
-
-      <!-- SECTION 02: 응시료 및 시험 소요 시간 지표 비교 -->
-      <section id="sec-02" class="report-section">
-        <p class="section-kicker">Section 02</p>
-        <h2 class="section-title">응시료 및 시험 소요 시간 지표 비교</h2>
-        <p class="section-lead">
-          국내 취업·교내 제출용 시험(5만~8만 원대)과 해외 유학용 4영역 시험(30만 원대) 간 비용 격차가 큽니다. 아래 탭에서 영어·일본어 시험의 응시료와 본시험 소요 시간을 비교해 보십시오.
-        </p>
-
-        <div class="underline-tabs no-print" role="tablist" aria-label="지표 비교 언어 선택">
-          <button type="button" class="underline-tab active" data-chart-filter="all">전체 9종 비교</button>
-          <button type="button" class="underline-tab" data-chart-filter="en">영어 5종</button>
-          <button type="button" class="underline-tab" data-chart-filter="jp">일본어 4종</button>
-        </div>
-
-        <div class="charts-grid">
-          <!-- 차트 A: 표준 응시료 -->
-          <div class="chart-block">
-            <h3 class="chart-title">표준 응시료 비교</h3>
-            <p class="chart-unit">단위: KRW (국내 정기 접수 기준, 2026년 12월 확인)</p>
-            <ul class="bar-list" id="fee-bar-list">
-              <!-- JS 렌더링 -->
-            </ul>
-            <p class="chart-note">
-              주: TOEFL iBT는 미화 USD 232 결제 기준(환율에 따라 약 32~34만 원대 변동)이며 성적표 4곳 무료 발송이 포함됩니다. JPT는 협약 대학 전용 링크 접수 시 41,000원 할인이 적용되며, JLPT 추가 접수 시 정규 응시료의 10%가 가산됩니다.
-            </p>
-          </div>
-
-          <!-- 차트 B: 시험 소요 시간 -->
-          <div class="chart-block">
-            <h3 class="chart-title">본시험 소요 시간 비교</h3>
-            <p class="chart-unit">단위: 분 (사전 입실·휴식 제외, 본시험 기준)</p>
-            <ul class="bar-list" id="time-bar-list">
-              <!-- JS 렌더링 -->
-            </ul>
-            <p class="chart-note">
-              주: OPIc과 SJPT는 오리엔테이션·장비 점검 약 20분이 별도로 소요됩니다. JLPT는 급수별(N3 140분 · N2 155분 · N1 165분)로 다르며, 2026년 개정 TOEFL iBT는 적응형 문항 적용으로 약 90~116분 내외로 단축되었습니다.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 03: 영어 5종 · 일본어 4종 상세 비교 매트릭스 -->
-      <section id="sec-03" class="report-section">
-        <p class="section-kicker">Section 03</p>
-        <h2 class="section-title">영어 5종 · 일본어 4종 상세 비교 매트릭스</h2>
-        <p class="section-lead">
-          언어와 응시 목적 필터를 선택해 평가 영역, 시험 방식, 점수 체계, 표준 응시료, 시행 주기와 유효기간을 대조합니다.
-        </p>
-
-        <div class="underline-tabs no-print" role="tablist" aria-label="비교 매트릭스 필터">
-          <button type="button" class="underline-tab active" data-matrix-filter="all">전체 (9종)</button>
-          <button type="button" class="underline-tab" data-matrix-filter="en">영어 (5종)</button>
-          <button type="button" class="underline-tab" data-matrix-filter="jp">일본어 (4종)</button>
-          <button type="button" class="underline-tab" data-matrix-filter="speaking">말하기 단독</button>
-          <button type="button" class="underline-tab" data-matrix-filter="domestic">국내 취업·교내 제출</button>
-          <button type="button" class="underline-tab" data-matrix-filter="abroad">유학·후속 파견</button>
-        </div>
-
-        <p class="table-scroll-hint no-print">표를 좌우로 밀어 전체 항목을 확인하세요.</p>
-        <div class="table-scroll">
-          <table class="editorial-table">
-            <thead>
-              <tr>
-                <th>언어</th>
-                <th>시험명</th>
-                <th>평가 영역</th>
-                <th>방식 · 시간</th>
-                <th>점수 · 등급 체계</th>
-                <th>표준 응시료</th>
-                <th>주기 · 유효기간</th>
-                <th>주요 활용처</th>
-              </tr>
-            </thead>
-            <tbody id="matrix-tbody">
-              <!-- JS 렌더링 -->
-            </tbody>
-          </table>
-        </div>
-        <p class="table-footnote">
-          주: 응시료, 할인 대상 및 시험 규정은 주관처 정책 개정과 환율 변동에 따라 달라집니다. 원서 접수 직전 각 공식 사이트 공지를 반드시 확인하시기 바랍니다.
-        </p>
-      </section>
-
-      <!-- SECTION 04: 3단계 귀국생 맞춤형 시험 선택 진단기 -->
-      <section id="sec-04" class="report-section">
-        <p class="section-kicker">Section 04</p>
-        <h2 class="section-title">귀국생 맞춤형 시험 선택 진단</h2>
-        <p class="section-lead">
-          준비할 언어, 귀국 후 우선 목표, 선호하는 평가 방식을 차례로 선택하면 우선 응시할 시험과 권장 준비 기간을 제시합니다.
-        </p>
-
-        <div class="no-print">
-          <div class="selector-step">
-            <p class="selector-label">Step 1. 준비 언어</p>
-            <div class="selector-grid cols-2" id="step-lang">
-              <button type="button" class="selector-btn active" data-lang="en">영어 (English · 5종)</button>
-              <button type="button" class="selector-btn" data-lang="jp">일본어 (<span class="jp">日本語</span> · 4종)</button>
-            </div>
-          </div>
-
-          <div class="selector-step">
-            <p class="selector-label">Step 2. 귀국 후 우선 목표</p>
-            <div class="selector-grid" id="step-purpose">
-              <button type="button" class="selector-btn active" data-purpose="speaking">귀국 직후 말하기 감각 증명</button>
-              <button type="button" class="selector-btn" data-purpose="job">국내 취업 · 교내 사후관리</button>
-              <button type="button" class="selector-btn" data-purpose="exchange">후속 교환학생 · 현장학습</button>
-              <button type="button" class="selector-btn" data-purpose="abroad">정규 유학 · 해외 현지 취업</button>
-            </div>
-          </div>
-
-          <div class="selector-step">
-            <p class="selector-label">Step 3. 선호 평가 성향</p>
-            <div class="selector-grid" id="step-style">
-              <button type="button" class="selector-btn active" data-style="story">자유 회화 · 경험 스토리텔링</button>
-              <button type="button" class="selector-btn" data-style="template">정형화된 파트별 말하기</button>
-              <button type="button" class="selector-btn" data-style="lr">독해 · 청해 객관식 선호</button>
-              <button type="button" class="selector-btn" data-style="academic">종합 학술 · 급수 자격 평가</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="selector-output" id="selector-output" aria-live="polite">
-          <!-- JS 렌더링 -->
-        </div>
-      </section>
-
-      <!-- SECTION 05: 공인영어 5종 독학 사이트 및 실전 전략 -->
-      <section id="sec-05" class="report-section">
-        <p class="section-kicker">Section 05</p>
-        <h2 class="section-title">공인영어 5종 독학 사이트 및 실전 전략</h2>
-        <p class="section-lead">
-          각 시험의 공식 접수처와 재학생 할인 제도, 무료 독학 채널, 2026년 현행 출제 기준에 맞춘 학습 전략을 정리했습니다.
-        </p>
-
-        <div class="underline-tabs no-print" role="tablist" aria-label="공인영어 시험별 독학 가이드">
-          <button type="button" class="underline-tab active" data-en-tab="opic">OPIc</button>
-          <button type="button" class="underline-tab" data-en-tab="toeic">TOEIC</button>
-          <button type="button" class="underline-tab" data-en-tab="ts">TOEIC Speaking</button>
-          <button type="button" class="underline-tab" data-en-tab="ielts">IELTS</button>
-          <button type="button" class="underline-tab" data-en-tab="toefl">TOEFL iBT</button>
-        </div>
-
-        <div id="en-panels-container">
-          <!-- JS 렌더링 -->
-        </div>
-      </section>
-
-      <!-- SECTION 06: 공인일본어 4종 독학 사이트 및 실전 전략 -->
-      <section id="sec-06" class="report-section">
-        <p class="section-kicker">Section 06</p>
-        <h2 class="section-title">공인일본어 4종 독학 사이트 및 실전 전략</h2>
-        <p class="section-lead">
-          일본 어학연수·교류 프로그램 귀국생이 급수 자격(JLPT), 월별 정량 점수(JPT), 실전 회화 등급(SJPT · OPIc 일본어)을 독학으로 준비할 때 필요한 공식 사이트와 학습법을 정리했습니다.
-        </p>
-
-        <div class="underline-tabs no-print" role="tablist" aria-label="공인일본어 시험별 독학 가이드">
-          <button type="button" class="underline-tab active" data-jp-tab="jlpt">JLPT</button>
-          <button type="button" class="underline-tab" data-jp-tab="jpt">JPT</button>
-          <button type="button" class="underline-tab" data-jp-tab="sjpt">SJPT</button>
-          <button type="button" class="underline-tab" data-jp-tab="opic-jp">OPIc 일본어</button>
-        </div>
-
-        <div id="jp-panels-container">
-          <!-- JS 렌더링 -->
-        </div>
-      </section>
-
-      <!-- SECTION 07: 자주 묻는 질문(FAQ) 및 응시 전 필수 체크리스트 -->
-      <section id="sec-07" class="report-section">
-        <p class="section-kicker">Section 07</p>
-        <h2 class="section-title">자주 묻는 질문 및 응시 전 필수 체크리스트</h2>
-        <p class="section-lead">
-          귀국 후 어학 성적 준비 과정에서 학생들이 자주 묻는 실무 질문과 접수 전 반드시 확인해야 할 점검 항목입니다. 체크 상태는 현재 브라우저에 자동 저장됩니다.
-        </p>
-
-        <h3 class="subsection-title">상담 현장에서 자주 묻는 질문</h3>
-        <div class="faq-list" id="faq-list">
-          <details class="faq-item" open>
-            <summary>연수를 다녀온 직후 말하기 시험과 독해 시험 중 무엇을 먼저 보는 편이 유리한가요?</summary>
-            <p class="faq-answer">
-              귀국 후 4주 이내에는 현지에서 익힌 발화 속도와 청해 감각이 남아 있으므로 OPIc(영어·일본어), TOEIC Speaking, SJPT 같은 말하기 시험을 먼저 치르는 편이 효율적입니다. 말하기 등급을 확보한 뒤 4~8주 차에 문법·어휘를 정리해 TOEIC이나 JPT를 이어서 응시하면 두 영역을 균형 있게 채우게 됩니다.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>대학연합 OPIc 할인(69,000원)은 일본어 시험에도 적용되나요? 시험 당일 준비물은 무엇인가요?</summary>
-            <p class="faq-answer">
-              예, 대학연합 OPIc 공식 사이트(univ.opic.or.kr)에서 영어뿐만 아니라 일본어 OPIc도 동일하게 연 1회 69,000원(정가 84,000원)에 접수합니다. 대상은 협약 대학의 재학생·휴학생·졸업유예생이며, 시험 당일 규정 실물 신분증과 함께 최근 발급한 재학(휴학)증명서 실물 원본을 반드시 지참해야 합니다.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>대구·경북 지역에서 JLPT에 응시할 때 접수 사이트가 왜 나뉘어 있나요?</summary>
-            <p class="faq-answer">
-              국내 JLPT는 서울실시위원회(jlpt.or.kr), 부산실시위원회(bsjlpt.or.kr), 제주실시위원회가 권역별 고사장을 나누어 운영합니다. 대구·경북·부산·울산·경남 지역 고사장은 부산실시위원회 관할인 경우가 많으므로, 원서 접수 전 희망 고사장이 어느 실시위원회 소속인지 먼저 확인해야 합니다.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>JLPT는 유효기간이 평생이라는데 취업이나 교내 제출 시에도 기한 제한이 없나요?</summary>
-            <p class="faq-answer">
-              JLPT 주관처 기준으로는 성적 유효기간이 없어 합격 자격이 영구 유지됩니다. 다만 국내 일부 대기업·공기업 채용이나 교내 장학·파견 사업에서는 최근 2년 이내 취득 성적만 인정하는 내부 규정을 두는 경우가 있으므로 제출처 모집 요강을 별도로 확인하시기 바랍니다.
-            </p>
-          </details>
-
-          <details class="faq-item">
-            <summary>2026년 1월부터 개정된 TOEFL iBT는 1~6점으로 나온다는데, 기존 80점·90점 기준은 어떻게 대조하나요?</summary>
-            <p class="faq-answer">
-              2026년 1월 21일 시행 개정 이후 TOEFL iBT는 CEFR과 연계된 1.0~6.0점(0.5점 단위)을 공식 척도로 사용합니다. 기관들의 혼선을 줄이기 위해 약 2년의 전환 기간 동안 기존 0~120점 환산 총점이 성적표에 함께 표기되므로, 지원 대학·기관이 안내하는 기준 점수표와 병기된 환산 점수를 대조하면 됩니다.
-            </p>
-          </details>
-        </div>
-
-        <h3 class="subsection-title">응시 전 필수 체크리스트</h3>
-        <div class="checklist-header">
-          <span class="checklist-status" id="checklist-status">완료 0 / 7</span>
-          <button type="button" class="checklist-reset no-print" id="checklist-reset">초기화</button>
-        </div>
-
-        <ul class="checklist-list" id="checklist-list">
-          <!-- JS 렌더링 -->
-        </ul>
-      </section>
-
-      <!-- 푸터 (Colophon) -->
-      <footer class="colophon">
-        <div class="colophon-left">
-          <img
-            src="./assets/kmcu-symbol.png"
-            alt="계명문화대학교 심볼마크"
-            class="symbol-img"
-            onerror="handleLogoFallback(this)"
-          />
-          <span class="symbol-fallback">KMCU</span>
-          <div class="colophon-text">
-            <strong>계명문화대학교 · 글로벌 프로그램 귀국생 어학시험 비교 및 독학 안내</strong>
-            응시료·할인 대상·시험 규정은 주관처 정책과 환율에 따라 변동되므로 접수 전 공식 홈페이지 최신 공지를 확인하시기 바랍니다.
-          </div>
-        </div>
-        <div class="colophon-right">
-          <span>2026년 12월 기준</span>
-          <button type="button" class="btn-hairline no-print" onclick="window.print()">인쇄 / PDF 저장</button>
-        </div>
-      </footer>
-
-    </main>
-  </div>
+  </main>
 
   <script>
     /* =========================================================
-       1. 로고 이미지 로드 실패 시 텍스트 폴백 처리
+       1. 로고 로드 실패 시 텍스트 폴백
        ========================================================= */
     function handleLogoFallback(imgEl) {
       imgEl.style.display = 'none';
       var nextEl = imgEl.nextElementSibling;
-      if (nextEl) {
-        nextEl.style.display = 'inline-block';
-      }
+      if (nextEl) nextEl.style.display = 'inline-block';
     }
 
     /* =========================================================
-       2. SECTION 02: 응시료 및 본시험 소요 시간 바 차트 데이터
+       2. 영어 5종 · 일본어 4종 핵심 데이터 (2026 현행 기준)
        ========================================================= */
-    var FEE_CHART_DATA = [
-      { lang: 'jp', label: 'JPT (정기)', valueText: '51,000원', pct: 15, accent: false },
-      { lang: 'en', label: 'TOEIC', valueText: '52,500원', pct: 15, accent: false },
-      { lang: 'jp', label: 'JLPT (N4~N5)', valueText: '60,000원', pct: 17, accent: false },
-      { lang: 'both', label: 'OPIc 대학연합 (영·일 공통)', valueText: '69,000원', pct: 20, accent: true },
-      { lang: 'jp', label: 'JLPT (N1~N3)', valueText: '75,000원', pct: 22, accent: false },
-      { lang: 'en', label: 'OPIc 일반 · TOEIC Speaking', valueText: '84,000원', pct: 24, accent: false },
-      { lang: 'jp', label: 'OPIc 일본어 일반 · SJPT', valueText: '84,000원', pct: 24, accent: false },
-      { lang: 'en', label: 'TOEFL iBT', valueText: 'USD 232 (약 32~34만 원)', pct: 95, accent: false },
-      { lang: 'en', label: 'IELTS (Academic · General)', valueText: '347,000원', pct: 100, accent: false }
-    ];
-
-    var TIME_CHART_DATA = [
-      { lang: 'en', label: 'TOEIC Speaking', valueText: '약 20분', pct: 12, accent: false },
-      { lang: 'jp', label: 'SJPT', valueText: '약 30분 (+OT 20분)', pct: 18, accent: false },
-      { lang: 'both', label: 'OPIc (영어 · 일본어)', valueText: '40분 (+OT 20분)', pct: 24, accent: true },
-      { lang: 'jp', label: 'JPT (200문항)', valueText: '95분', pct: 58, accent: false },
-      { lang: 'en', label: 'TOEFL iBT (2026 개정)', valueText: '약 90~116분', pct: 68, accent: false },
-      { lang: 'en', label: 'TOEIC (200문항)', valueText: '120분', pct: 73, accent: false },
-      { lang: 'jp', label: 'JLPT (N3~N1)', valueText: '140 ~ 165분', pct: 97, accent: false },
-      { lang: 'en', label: 'IELTS (L·R·W + S)', valueText: '약 165분', pct: 100, accent: false }
-    ];
-
-    function renderBarCharts(filterLang) {
-      function filterItems(list) {
-        return list.filter(function (item) {
-          if (filterLang === 'all') return true;
-          return item.lang === filterLang || item.lang === 'both';
-        });
+    var DATA = {
+      en: {
+        compareTitle: '영어 시험 5종 핵심 비교',
+        footnote: '주: TOEFL iBT는 2026년 1월 개정(1~6점 척도, 적응형 R·L) 기준이며, 대학연합 OPIc 할인은 협약 대학 재학·휴학·졸업유예생 대상 연 1회 적용됩니다.',
+        compare: [
+          {
+            id: 'opic',
+            name: 'OPIc',
+            area: '말하기',
+            format: 'IBT · 40분',
+            score: 'NL ~ AL (9등급)',
+            fee: '84,000원<br><span class="cell-accent">대학연합 69,000원</span>',
+            cycle: '2년 · 상시',
+            usage: '대기업·공기업 취업, 자유 회화형'
+          },
+          {
+            id: 'toeic',
+            name: 'TOEIC',
+            area: '듣기 · 읽기',
+            format: 'PBT · 120분',
+            score: '10 ~ 990점',
+            fee: '52,500원',
+            cycle: '2년 · 월 1~2회',
+            usage: '취업 기본 스펙, 졸업·편입·장학'
+          },
+          {
+            id: 'ts',
+            name: 'TOEIC Speaking',
+            area: '말하기',
+            format: 'IBT · 20분',
+            score: '0 ~ 200점 (NL~AH)',
+            fee: '84,000원',
+            cycle: '2년 · 주말 상시',
+            usage: '단기 말하기 등급, 템플릿형'
+          },
+          {
+            id: 'ielts',
+            name: 'IELTS',
+            area: '듣·읽·쓰·말',
+            format: '컴퓨터+대면 · 165분',
+            score: 'Band 1.0 ~ 9.0',
+            fee: '347,000원<br>(1과목 재시험 218,610원)',
+            cycle: '2년 · 주 수회',
+            usage: '영국·호주·캐나다 유학·교환·취업'
+          },
+          {
+            id: 'toefl',
+            name: 'TOEFL iBT',
+            area: '읽·듣·쓰·말',
+            format: '적응형 IBT · 약 110분',
+            score: '1.0 ~ 6.0점 (0~120 병기)',
+            fee: 'USD 232',
+            cycle: '2년 · 주 1~2회',
+            usage: '미국·북미 유학·교환학생'
+          }
+        ],
+        picks: [
+          {
+            purpose: '취업 기본 서류 · 졸업 · 장학',
+            exam: 'TOEIC',
+            targetId: 'toeic',
+            period: '4 ~ 6주',
+            reason: '국내 활용처가 가장 넓고 기출 반복 학습 효율이 높음'
+          },
+          {
+            purpose: '단기 말하기 성적 (템플릿 선호)',
+            exam: 'TOEIC Speaking',
+            targetId: 'ts',
+            period: '1 ~ 3주',
+            reason: '20분 시험으로 파트별 답변 공식이 명확해 급한 일정에 유리'
+          },
+          {
+            purpose: '말하기 등급 + 응시료 절감 (회화 선호)',
+            exam: 'OPIc',
+            targetId: 'opic',
+            period: '2 ~ 4주',
+            reason: '일상 서베이 주제 중심 발화, 대학연합 연 1회 69,000원 할인'
+          },
+          {
+            purpose: '해외 교환학생 · 정규 유학',
+            exam: 'IELTS / TOEFL iBT',
+            targetId: 'ielts',
+            period: '8 ~ 12주+',
+            reason: '영국·호주권은 IELTS, 미국·북미권은 TOEFL 우선(지원교 기준 확인)'
+          }
+        ],
+        guides: [
+          {
+            id: 'opic',
+            label: 'OPIc',
+            links: [
+              { tag: '할인', isDiscount: true, name: '대학연합 OPIc', url: 'https://univ.opic.or.kr', desc: '재학·휴학·졸업유예생 연 1회 69,000원 (당일 증명서 원본 필수)' },
+              { tag: '공식', name: 'OPIc 공식 홈페이지', url: 'https://www.opic.or.kr', desc: '정기 접수, 샘플 테스트, 만 19~22세 첫 오픽 할인' },
+              { tag: '무료', name: '오픽노잼 (YouTube / 웹)', url: 'https://www.opicnojam.com/', desc: '등급별 채점 기준 및 자연스러운 답변 구조 해설' },
+              { tag: '무료', name: 'UR English 모의고사', url: 'https://opic.urenglish.co.kr/', desc: '회원가입 없이 40분 타이머 실전 모의고사 5회분' },
+              { tag: '무료', name: 'WCT어학원 모의고사', url: 'https://app.wctstudy.com/opic/mock', desc: '서베이 맞춤 15문항 무료 연습' }
+            ],
+            tips: [
+              '<strong>서베이 주제 묶기:</strong> 영화·음악·카페·공원·산책·국내여행처럼 소재를 돌려쓰는 일상 주제로 선택해 준비량을 줄입니다.',
+              '<strong>통암기 금지:</strong> 문장을 외우지 말고 자주 가는 장소·기억에 남는 일·문제 해결 에피소드 3~4개를 키워드로만 말합니다.',
+              '<strong>롤플레이 틀 고정:</strong> 11~13번(정보 질문 → 문제 설명·대안 제시 → 과거 경험) 고정 표현을 미리 입에 붙입니다.'
+            ]
+          },
+          {
+            id: 'toeic',
+            label: 'TOEIC',
+            links: [
+              { tag: '공식', name: 'YBM TOEIC 공식', url: 'https://exam.toeic.co.kr', desc: '정기시험 일정, 원서 접수, 규정 신분증 및 성적 조회' },
+              { tag: '무료', name: '해커스영어 매일 토익', url: 'https://www.hackers.co.kr', desc: '매일 업데이트되는 LC/RC 기출 변형 문제 및 해설' },
+              { tag: '교재', name: 'ETS 공식 기출문제집', url: 'https://exam.toeic.co.kr', desc: '실제 성우 음성과 난이도가 가장 가까운 핵심 교재' },
+              { tag: '진단', name: '산타토익 (Santa)', url: 'https://aitutor.santaclasses.com', desc: '초기 무료 진단테스트로 취약 파트 파악' }
+            ],
+            tips: [
+              '<strong>RC 시간 배분:</strong> Part 5·6을 20분 이내로 끊어야 Part 7 장문 독해 시간이 부족하지 않습니다.',
+              '<strong>동의어 오답노트:</strong> 틀린 문항은 문법 공식과 패러프레이징(동의어 치환) 표현 위주로 짧게 정리합니다.',
+              '<strong>LC 발음 적응:</strong> 영국·호주 발음에서 놓친 문장은 스크립트 확인 후 음성을 따라 읽으며 연음을 익힙니다.'
+            ]
+          },
+          {
+            id: 'ts',
+            label: 'TOEIC Speaking',
+            links: [
+              { tag: '공식', name: 'YBM TOEIC Speaking', url: 'https://www.toeicswt.co.kr', desc: '일정 조회, 접수, 공식 샘플 및 ACTFL 11등급 기준' },
+              { tag: '무료', name: '세이임 토익스피킹 (YouTube)', url: 'https://www.youtube.com/results?search_query=%EC%84%B8%EC%9D%B4%EC%9E%84+%ED%86%A0%EC%9D%B5%EC%8A%A4%ED%94%BC%ED%82%B9', desc: '파트별 실전 템플릿 및 빈출 표현 정리' },
+              { tag: '무료', name: '제이크 토익스피킹 (YouTube)', url: 'https://www.youtube.com/results?search_query=%EC%A0%9C%EC%9D%B4%ED%81%AC+%ED%86%A0%EC%9D%B5%EC%8A%A4%ED%94%BC%ED%82%B9', desc: '실제 시험 타이머가 포함된 모의고사 영상' },
+              { tag: '무료', name: '해커스영어 토스 자료', url: 'https://www.hackers.co.kr', desc: '사진 묘사·의견 제시 핵심 문장 정리' }
+            ],
+            tips: [
+              '<strong>사진 묘사 순서 고정:</strong> Part 2는 전체 장소 → 전경 인물 → 배경 사물 → 분위기 순서로 바로 발화합니다.',
+              '<strong>타이머 실전 연습:</strong> 15초~60초 제한 시간에 맞춰 중도 끊김이나 조기 종료를 방지합니다.',
+              '<strong>Part 5 만능 근거:</strong> 시간 절약·비용 효율·협업·건강 관리 등 공통 근거 5~6개를 미리 준비합니다.'
+            ]
+          },
+          {
+            id: 'ielts',
+            label: 'IELTS',
+            links: [
+              { tag: '공식', name: '주한영국문화원', url: 'https://www.britishcouncil.kr', desc: '컴퓨터 IELTS 접수, One Skill Retake 안내 및 응시자 무료 자료' },
+              { tag: '공식', name: 'IDP 에듀케이션 IELTS', url: 'https://ielts.idp.com', desc: '일정 조회, 접수 및 컴퓨터 시험 화면 체험' },
+              { tag: '무료', name: 'IELTS Liz', url: 'https://ieltsliz.com', desc: '4영역 유형 해설, Writing 모델 답안, Speaking 빈출 주제' },
+              { tag: '무료', name: 'IELTS Advantage', url: 'https://www.ieltsadvantage.com', desc: 'Band 7.0+ 목표 Writing 논리 전개 및 실전 전략' }
+            ],
+            tips: [
+              '<strong>유형 구분 및 타이핑:</strong> 유학은 Academic, 취업·이민은 General 선택. 국내 정기시험은 전면 컴퓨터 시행이므로 영문 타이핑을 미리 익힙니다.',
+              '<strong>Writing 시간 배분:</strong> 총 60분 중 배점이 높은 Task 2(에세이)에 40분, Task 1에 20분을 배정합니다.',
+              '<strong>One Skill Retake 참고:</strong> 1개 영역만 점수가 모자라면 60일 이내 한 과목 재시험(218,610원) 제도를 검토합니다.'
+            ]
+          },
+          {
+            id: 'toefl',
+            label: 'TOEFL iBT',
+            links: [
+              { tag: '공식', name: 'ETS TOEFL 공식', url: 'https://www.ets.org/toefl', desc: '2026 개정 구조(1~6점, 적응형 R·L) 안내 및 USD 232 접수' },
+              { tag: '공식 무료', name: 'ETS TOEFL TestReady', url: 'https://www.ets.org/toefl/test-takers/ibt/prepare.html', desc: 'ETS 공식 개정 유형 무료 연습 문항 및 영역별 피드백' },
+              { tag: '무료', name: '고우해커스', url: 'https://www.gohackers.com', desc: '학술 보카, 배경지식 자료 및 영역별 독학 수기' },
+              { tag: '무료', name: 'TST Prep (YouTube)', url: 'https://www.youtube.com/results?search_query=TST+Prep+TOEFL', desc: '개정 Speaking·Writing 템플릿 및 모의 테스트' }
+            ],
+            tips: [
+              '<strong>적응형 초반 정확도:</strong> 2026 개정 Reading·Listening은 1단계 성적에 따라 2단계 난이도가 결정되므로 초반 실수를 줄입니다.',
+              '<strong>신규 Writing 3과제 대비:</strong> 문장 배열(Build a Sentence), 이메일 쓰기, 학술 토론(Academic Discussion) 틀을 각각 정리합니다.',
+              '<strong>개정 Speaking 연습:</strong> 듣고 따라 말하기(Listen and Repeat)와 가상 인터뷰(Take an Interview)를 타이머로 훈련합니다.'
+            ]
+          }
+        ]
+      },
+      jp: {
+        compareTitle: '일본어 시험 4종 핵심 비교',
+        footnote: '주: JLPT 영남권(대구·경북·부산·울산·경남) 고사장은 부산실시위원회(bsjlpt.or.kr) 관할이며, 대학연합 OPIc 할인(69,000원)은 일본어에도 동일 적용됩니다.',
+        compare: [
+          {
+            id: 'jlpt',
+            name: 'JLPT',
+            area: '문자·어휘·문법·독해·청해',
+            format: 'PBT · 140~165분',
+            score: 'N1 ~ N5 (과락 있음)',
+            fee: 'N1~3 75,000원<br>N4~5 60,000원',
+            cycle: '영구 · 연 2회(7·12월)',
+            usage: '일본 유학·교환·취업 표준 자격'
+          },
+          {
+            id: 'jpt',
+            name: 'JPT',
+            area: '청해 · 독해',
+            format: 'PBT · 95분',
+            score: '10 ~ 990점',
+            fee: '51,000원<br>(대학제휴 41,000원)',
+            cycle: '2년 · 월 1~2회',
+            usage: '단기 점수 제출, 국내 기업·교내'
+          },
+          {
+            id: 'sjpt',
+            name: 'SJPT',
+            area: '말하기',
+            format: 'IBT · 30분',
+            score: 'Level 1 ~ 10',
+            fee: '84,000원',
+            cycle: '2년 · 월 1~2회',
+            usage: '파트별 정형화된 일본어 말하기'
+          },
+          {
+            id: 'opic-jp',
+            name: 'OPIc 일본어',
+            area: '말하기',
+            format: 'IBT · 40분',
+            score: 'NL ~ AL (9등급)',
+            fee: '84,000원<br><span class="cell-accent">대학연합 69,000원</span>',
+            cycle: '2년 · 상시',
+            usage: '상시 응시, 자유 회화형 말하기'
+          }
+        ],
+        picks: [
+          {
+            purpose: '일본 유학 · 교환학생 · 일본계 취업',
+            exam: 'JLPT (N2·N1)',
+            targetId: 'jlpt',
+            period: '8 ~ 12주+',
+            reason: '영구 유효 표준 자격. 연 2회(7·12월)뿐이므로 4·9월 접수일 확인 필수'
+          },
+          {
+            purpose: '빠른 일본어 점수 제출 (JLPT 미시행기)',
+            exam: 'JPT',
+            targetId: 'jpt',
+            period: '4 ~ 6주',
+            reason: '매월 1~2회 시행, 약 10일 후 발표. 95분 200문항 시간 배분 핵심'
+          },
+          {
+            purpose: '일본어 말하기 (자유 회화 · 상시 응시)',
+            exam: 'OPIc 일본어',
+            targetId: 'opic-jp',
+            period: '2 ~ 3주',
+            reason: '원하는 날짜에 상시 응시, 대학연합 69,000원 할인 동일 적용'
+          },
+          {
+            purpose: '일본어 말하기 (정형화된 파트별 답변)',
+            exam: 'SJPT',
+            targetId: 'sjpt',
+            period: '2 ~ 3주',
+            reason: 'Part 1~7 유형 고정, 정중체(です・ます) 일관 유지가 핵심'
+          }
+        ],
+        guides: [
+          {
+            id: 'jlpt',
+            label: 'JLPT',
+            links: [
+              { tag: '영남권 공식', isDiscount: true, name: 'JLPT 부산실시위원회', url: 'https://www.bsjlpt.or.kr', desc: '대구·경북·부산·울산·경남 지역 고사장 접수 및 수험표 출력' },
+              { tag: '공식', name: 'JLPT 서울실시위원회', url: 'https://www.jlpt.or.kr', desc: '수도권·중부·호남 권역 접수 및 급수별 합격 기준 안내' },
+              { tag: '공식 무료', name: 'JLPT 공식 샘플 문제', url: 'https://www.jlpt.jp/k/samples/forlearners.html', desc: 'N1~N5 체험 문항, 정답표 및 청해 음원 무료 제공' },
+              { tag: '무료', name: 'NHK NEWS WEB EASY', url: 'https://www3.nhk.or.jp/news/easy/', desc: '한자 후리가나와 느린 속도 뉴스 음원 제공 (N4~N2 독해·청해)' },
+              { tag: '무료', name: '코자리아 (KOJARIA)', url: 'https://www.kojaria.co.kr/', desc: '급수별 단어, 한자 음독·훈독, 문형 예문 무료 정리' }
+            ],
+            tips: [
+              '<strong>과락(19/60점 미만) 방지:</strong> 총점을 넘겨도 언어지식·독해·청해 중 한 영역이 19점 미만이면 불합격합니다.',
+              '<strong>접수 일정 엄수:</strong> 7월·12월 연 2회만 시행하며 보통 4월·9월에 접수합니다(추가 접수 시 10% 가산).',
+              '<strong>숙어 단위 한자 암기:</strong> 개별 한자보다 빈출 2자 숙어의 음독·훈독을 예문으로 함께 외워 독해 속도를 높입니다.'
+            ]
+          },
+          {
+            id: 'jpt',
+            label: 'JPT',
+            links: [
+              { tag: '공식', name: 'YBM JPT 공식 홈페이지', url: 'https://www.jpt.co.kr', desc: '월별 일정, 접수, 공식 샘플 (협약 대학 41,000원 할인 공지 확인)' },
+              { tag: '무료', name: '시사일본어 무료 자료실', url: 'https://www.japansisa.com', desc: 'JPT 빈출 어휘, 한자, 파트별 문법 해설' },
+              { tag: '무료', name: 'Quizlet JPT 단어 세트', url: 'https://quizlet.com', desc: '고빈출 한자 음독·관용구 플래시카드 반복 암기' }
+            ],
+            tips: [
+              '<strong>독해 50분 배분:</strong> 100문항을 50분에 풀어야 하므로 Part 5·6을 18분 내 끊어 후반 장문 시간을 확보합니다.',
+              '<strong>청해 오답 소거:</strong> Part 1·2에서 시제·주어·부정 표현이 틀린 보기를 듣는 즉시 소거합니다.',
+              '<strong>목표 점수 설정:</strong> 국내 기준 660~740점대는 JLPT N2 상응, 800점 이상은 N1 상응 수준으로 활용됩니다.'
+            ]
+          },
+          {
+            id: 'sjpt',
+            label: 'SJPT',
+            links: [
+              { tag: '공식', name: 'YBM SJPT 공식 홈페이지', url: 'https://www.ybmsjpt.co.kr', desc: '정기시험 접수, Part 1~7 구조 및 공식 샘플 테스트' },
+              { tag: '무료', name: 'OJAD (도쿄대 악센트 사전)', url: 'https://www.gavo.t.u-tokyo.ac.jp/ojad/', desc: '동사·형용사 활용형별 고저 악센트와 원어민 음성 확인' },
+              { tag: '공식 무료', name: '국제교류기금 마루고토 온라인', url: 'https://www.marugoto-online.jp/', desc: '상황별 실용 회화 및 정중체 문장 연습' }
+            ],
+            tips: [
+              '<strong>정중체 일관 유지:</strong> 모든 답변을 <span class="jp">です・ます</span>체로 통일해 반말 혼용 감점을 막습니다.',
+              '<strong>사진 묘사 시제:</strong> 인물 동작은 <span class="jp">〜ています</span>, 사물 상태는 <span class="jp">〜てあります</span>로 구분합니다.',
+              '<strong>장음·촉음 교정:</strong> 녹음 후 OJAD 음성과 대조해 장음 누락과 억양을 바로잡습니다.'
+            ]
+          },
+          {
+            id: 'opic-jp',
+            label: 'OPIc 일본어',
+            links: [
+              { tag: '할인', isDiscount: true, name: '대학연합 OPIc (일본어 적용)', url: 'https://univ.opic.or.kr', desc: '영어와 동일하게 연 1회 69,000원 접수 (당일 증명서 원본 필수)' },
+              { tag: '공식', name: 'OPIc 공식 홈페이지', url: 'https://www.opic.or.kr', desc: '상시 일정, 일본어 샘플 테스트 및 25일 재응시 제한 안내' },
+              { tag: '공식 무료', name: '국제교류기금 이로도리 온라인', url: 'https://www.irodori-online.jpf.go.jp/', desc: '일본 일상 회화 스크립트·음성으로 서베이 답변 소재 확장' },
+              { tag: '무료', name: 'OJAD (온라인 악센트 사전)', url: 'https://www.gavo.t.u-tokyo.ac.jp/ojad/', desc: '자주 쓰는 문장의 자연스러운 억양 점검' }
+            ],
+            tips: [
+              '<strong>일상 만능 스토리 3~4개:</strong> 여행·음식·카페·산책 등 서베이 주제에 맞춰 정중체 키워드로 에피소드를 정리합니다.',
+              '<strong>일본어 필러 활용:</strong> 침묵 대신 <span class="jp">そうですね</span>, <span class="jp">実は</span>, <span class="jp">例えば</span>로 발화 흐름을 잇습니다.',
+              '<strong>롤플레이 정중 표현:</strong> 11~13번 질문하기(<span class="jp">〜について教えていただけますか</span>)와 대안 제시 문장을 미리 익힙니다.'
+            ]
+          }
+        ]
       }
-
-      function buildListHtml(items) {
-        return items.map(function (item) {
-          var langTag = item.lang === 'en' ? '영어' : (item.lang === 'jp' ? '일본어' : '공통');
-          var accentClass = item.accent ? ' is-accent' : '';
-          return (
-            '<li class="bar-row">' +
-              '<div class="bar-meta">' +
-                '<span class="bar-name' + accentClass + '"><span class="bar-lang">[' + langTag + ']</span>' + item.label + '</span>' +
-                '<span class="bar-val' + accentClass + '">' + item.valueText + '</span>' +
-              '</div>' +
-              '<div class="bar-track"><div class="bar-fill' + accentClass + '" style="width:' + item.pct + '%;"></div></div>' +
-            '</li>'
-          );
-        }).join('');
-      }
-
-      document.getElementById('fee-bar-list').innerHTML = buildListHtml(filterItems(FEE_CHART_DATA));
-      document.getElementById('time-bar-list').innerHTML = buildListHtml(filterItems(TIME_CHART_DATA));
-    }
-
-    document.querySelectorAll('[data-chart-filter]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        document.querySelectorAll('[data-chart-filter]').forEach(function (b) {
-          b.classList.remove('active');
-        });
-        btn.classList.add('active');
-        renderBarCharts(btn.getAttribute('data-chart-filter'));
-      });
-    });
+    };
 
     /* =========================================================
-       3. SECTION 03: 영어 5종 · 일본어 4종 비교 매트릭스
+       3. 상태 관리 및 동적 렌더링
        ========================================================= */
-    var MATRIX_DATA = [
-      {
-        lang: 'en',
-        langLabel: '영어',
-        name: 'OPIc',
-        area: 'Speaking 단독',
-        format: '컴퓨터 IBT · 40분 (+OT 20분)',
-        score: 'NL ~ AL (9등급)',
-        fee: '84,000원<br><span class="fee-highlight">대학연합 69,000원</span>',
-        cycle: '상시 · 2년',
-        usage: '귀국 직후 회화 등급화, 국내 대기업·공기업, 장학',
-        tags: ['en', 'domestic', 'speaking']
-      },
-      {
-        lang: 'en',
-        langLabel: '영어',
-        name: 'TOEIC',
-        area: 'Listening · Reading',
-        format: 'PBT · 120분 (200문항)',
-        score: '10 ~ 990점',
-        fee: '52,500원',
-        cycle: '월 1~2회 · 2년',
-        usage: '교내 사후 검증, 졸업·장학, 국내 취업 기본 서류',
-        tags: ['en', 'domestic']
-      },
-      {
-        lang: 'en',
-        langLabel: '영어',
-        name: 'TOEIC Speaking',
-        area: 'Speaking 단독',
-        format: '컴퓨터 IBT · 약 20분 (11문항)',
-        score: '0 ~ 200점 (NL~AH 11등급)',
-        fee: '84,000원',
-        cycle: '주말 상시 · 2년',
-        usage: '단기 말하기 성적 제출, 국내 대기업·공기업',
-        tags: ['en', 'domestic', 'speaking']
-      },
-      {
-        lang: 'en',
-        langLabel: '영어',
-        name: 'IELTS',
-        area: 'L · R · W · S (4영역)',
-        format: '컴퓨터 IBT + 1:1 인터뷰 · 약 165분',
-        score: 'Band 1.0 ~ 9.0 (0.5 단위)',
-        fee: '347,000원<br>(1과목 재시험 218,610원)',
-        cycle: '주 수회 · 2년',
-        usage: '영국·호주·캐나다 유학, 교환학생, 해외 취업·이민',
-        tags: ['en', 'abroad']
-      },
-      {
-        lang: 'en',
-        langLabel: '영어',
-        name: 'TOEFL iBT',
-        area: 'R · L · W · S (4영역)',
-        format: '적응형 IBT · 약 90~116분',
-        score: '1.0 ~ 6.0점 (0~120점 병기)',
-        fee: 'USD 232 (환율 변동)',
-        cycle: '주 1~2회 · 2년',
-        usage: '미국·북미 교환학생, 학술 파견, 정규 대학 진학',
-        tags: ['en', 'abroad']
-      },
-      {
-        lang: 'jp',
-        langLabel: '일본어',
-        name: 'JLPT',
-        area: '문자·어휘·문법 · 독해 · 청해',
-        format: 'PBT · N1 165분 / N2 155분 / N3 140분',
-        score: 'N1 ~ N5 급수제 (180점 만점, 과락)',
-        fee: 'N1~N3 75,000원<br>N4~N5 60,000원',
-        cycle: '연 2회(7·12월) · 영구',
-        usage: '일본 유학·교환학생, 일본 현지 취업, 일본계 기업',
-        tags: ['jp', 'domestic', 'abroad']
-      },
-      {
-        lang: 'jp',
-        langLabel: '일본어',
-        name: 'JPT',
-        area: '청해 · 독해',
-        format: 'PBT · 95분 (200문항)',
-        score: '10 ~ 990점',
-        fee: '51,000원<br>(협약 대학 41,000원)',
-        cycle: '월 1~2회 · 2년',
-        usage: 'JLPT 미시행기 단기 성적 제출, 국내 취업·교내 증빙',
-        tags: ['jp', 'domestic']
-      },
-      {
-        lang: 'jp',
-        langLabel: '일본어',
-        name: 'SJPT',
-        area: 'Speaking 단독',
-        format: '컴퓨터 IBT · 약 30분 (+OT 20분)',
-        score: 'Level 1 ~ Level 10',
-        fee: '84,000원',
-        cycle: '월 1~2회 · 2년',
-        usage: '정형화된 파트별 일본어 회화 평가, 국내 기업 채용',
-        tags: ['jp', 'domestic', 'speaking']
-      },
-      {
-        lang: 'jp',
-        langLabel: '일본어',
-        name: 'OPIc 일본어',
-        area: 'Speaking 단독',
-        format: '컴퓨터 IBT · 40분 (+OT 20분)',
-        score: 'NL ~ AL (9등급)',
-        fee: '84,000원<br><span class="fee-highlight">대학연합 69,000원</span>',
-        cycle: '상시 · 2년',
-        usage: '일본 연수 귀국 직후 자유 회화 등급화, 대기업 우대',
-        tags: ['jp', 'domestic', 'speaking']
-      }
-    ];
+    var currentLang = 'en';
+    var currentTabByLang = { en: 'opic', jp: 'jlpt' };
 
-    function renderMatrix(filterKey) {
-      var tbody = document.getElementById('matrix-tbody');
-      var filtered = MATRIX_DATA.filter(function (row) {
-        return filterKey === 'all' || row.tags.indexOf(filterKey) !== -1;
-      });
-
-      tbody.innerHTML = filtered.map(function (row) {
-        var badgeClass = row.lang === 'jp' ? 'lang-badge is-jp' : 'lang-badge';
+    function renderCompareTable(lang) {
+      var info = DATA[lang];
+      document.getElementById('compare-title').textContent = info.compareTitle;
+      document.getElementById('compare-footnote').textContent = info.footnote;
+      document.getElementById('compare-tbody').innerHTML = info.compare.map(function (row) {
         return (
           '<tr>' +
-            '<td><span class="' + badgeClass + '">' + row.langLabel + '</span></td>' +
-            '<td class="col-exam">' + row.name + '</td>' +
+            '<td class="cell-strong">' + row.name + '</td>' +
             '<td>' + row.area + '</td>' +
             '<td>' + row.format + '</td>' +
             '<td>' + row.score + '</td>' +
@@ -2117,979 +1264,199 @@
       }).join('');
     }
 
-    document.querySelectorAll('[data-matrix-filter]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        document.querySelectorAll('[data-matrix-filter]').forEach(function (b) {
-          b.classList.remove('active');
-        });
-        btn.classList.add('active');
-        renderMatrix(btn.getAttribute('data-matrix-filter'));
-      });
-    });
-
-    /* =========================================================
-       4. SECTION 04: 3단계 귀국생 맞춤형 시험 선택 진단기
-       ========================================================= */
-    var currentLang = 'en';
-    var currentPurpose = 'speaking';
-    var currentStyle = 'story';
-
-    function computeRecommendation(lang, purpose, style) {
-      /* 일본어 트랙 추천 로직 */
-      if (lang === 'jp') {
-        if (purpose === 'speaking') {
-          if (style === 'template') {
-            return {
-              primary: 'SJPT',
-              alt: '대안: OPIc 일본어',
-              period: '권장 준비 기간: 2 ~ 3주',
-              rationale: 'Part 1~7의 질문 유형과 답변 틀이 정해져 있어 짧은 기간에 정중체 표현과 사진 묘사·상황 대응 공식을 익히기 유리합니다.',
-              tip: '도쿄대 OJAD 악센트 사전으로 장음·촉음 발음을 점검한 뒤 응시하세요.',
-              targetSection: 'sec-06',
-              targetLang: 'jp',
-              targetTab: 'sjpt'
-            };
-          }
-          return {
-            primary: 'OPIc 일본어',
-            alt: '대안: SJPT',
-            period: '권장 준비 기간: 2 ~ 3주',
-            rationale: '일본 연수 중 겪은 교통·음식점·기숙사 경험을 서베이 주제와 자연스럽게 연결해 말하기 좋습니다. 대학연합 할인(69,000원)이 일본어에도 동일하게 적용됩니다.',
-            tip: '상시 시험이라 귀국 후 4주 이내 원하는 날짜를 바로 잡아 응시하기 편합니다.',
-            targetSection: 'sec-06',
-            targetLang: 'jp',
-            targetTab: 'opic-jp'
-          };
-        }
-
-        if (purpose === 'job') {
-          if (style === 'story') {
-            return {
-              primary: 'OPIc 일본어',
-              alt: '대안: JPT 병행',
-              period: '권장 준비 기간: 2 ~ 4주',
-              rationale: '국내 대기업·공기업 일본어 회화 가점과 연수 직후 말하기 감각 증명을 동시에 노리기 좋습니다. 필요 시 월별 정기시험인 JPT로 객관식 점수를 보완합니다.',
-              tip: '대학연합 OPIc(univ.opic.or.kr) 연 1회 할인을 먼저 확인하세요.',
-              targetSection: 'sec-06',
-              targetLang: 'jp',
-              targetTab: 'opic-jp'
-            };
-          }
-          if (style === 'template') {
-            return {
-              primary: 'SJPT',
-              alt: '대안: JPT',
-              period: '권장 준비 기간: 2 ~ 4주',
-              rationale: '정형화된 비즈니스·일상 상황 질문에 맞춰 경어 표현을 훈련하면 안정적인 등급(Lv.5~7+)을 확보하기 유리합니다.',
-              tip: 'YBM JPT 성적 보유자 대상 프로모션 공지도 함께 확인하세요.',
-              targetSection: 'sec-06',
-              targetLang: 'jp',
-              targetTab: 'sjpt'
-            };
-          }
-          if (style === 'academic') {
-            return {
-              primary: 'JLPT (N2 ~ N1)',
-              alt: '대안: JPT (단기 제출 시)',
-              period: '권장 준비 기간: 8 ~ 12주',
-              rationale: '일본계 기업과 국내 취업 시장에서 가장 범용적으로 인정받는 급수 자격입니다. 다만 7월·12월 연 2회만 시행하므로 제출 마감일이 급하면 JPT를 먼저 응시합니다.',
-              tip: '대구·경북 고사장은 부산실시위원회(bsjlpt.or.kr) 관할 여부를 먼저 확인하세요.',
-              targetSection: 'sec-06',
-              targetLang: 'jp',
-              targetTab: 'jlpt'
-            };
-          }
-          return {
-            primary: 'JPT',
-            alt: '대안: JLPT (7·12월)',
-            period: '권장 준비 기간: 4 ~ 6주',
-            rationale: '매월 1~2회 시행되고 성적 발표가 빨라 귀국 직후 교내 사후 검증이나 국내 채용 서류 제출에 공백 없이 대응합니다. 협약 대학 전용 링크 할인(41,000원) 여부를 확인하세요.',
-            tip: '95분 안에 200문항을 푸는 시험이므로 독해 Part 5·6 시간 단축이 핵심입니다.',
-            targetSection: 'sec-06',
-            targetLang: 'jp',
-            targetTab: 'jpt'
-          };
-        }
-
-        /* 일본어: 후속 교환학생·현장학습 / 정규 유학·현지 취업 */
-        return {
-          primary: 'JLPT (N2 ~ N1)',
-          alt: '대안: JPT + OPIc 일본어',
-          period: '권장 준비 기간: 10 ~ 16주',
-          rationale: '일본 대학 교환학생, K-Move스쿨, 일본 현지 취업과 워킹홀리데이 이후 비자 전환에서 가장 확실한 표준 자격입니다. 각 영역 과락(19/60점 미만) 없이 균형 있게 준비해야 합니다.',
-          tip: '연 2회(7월·12월) 일정에 맞춰 접수 시작일(보통 4월·9월)을 놓치지 마세요.',
-          targetSection: 'sec-06',
-          targetLang: 'jp',
-          targetTab: 'jlpt'
-        };
-      }
-
-      /* 영어 트랙 추천 로직 */
-      if (purpose === 'speaking') {
-        if (style === 'template' || style === 'lr') {
-          return {
-            primary: 'TOEIC Speaking',
-            alt: '대안: OPIc',
-            period: '권장 준비 기간: 1 ~ 3주',
-            rationale: '시험 시간이 약 20분으로 짧고 파트별 답변 구조가 뚜렷해 단기 집중 대비에 유리합니다. 성적 발표도 빨라 제출 마감이 임박한 상황에 맞습니다.',
-            tip: 'Part 2 사진 묘사 순서와 Part 5 만능 근거 5~6개를 먼저 고정하세요.',
-            targetSection: 'sec-05',
-            targetLang: 'en',
-            targetTab: 'ts'
-          };
-        }
-        return {
-          primary: 'OPIc',
-          alt: '대안: TOEIC Speaking',
-          period: '권장 준비 기간: 2 ~ 3주',
-          rationale: '해외 연수 직후 자연스러운 발화 흐름과 경험 서술 강점을 그대로 점수로 옮기기 가장 좋은 인터뷰 시험입니다. 대학연합 할인(69,000원)으로 응시료 부담도 줄입니다.',
-          tip: '재응시 제한(25일)이 있으므로 성적 제출 마감일에서 역산해 접수하세요.',
-          targetSection: 'sec-05',
-          targetLang: 'en',
-          targetTab: 'opic'
-        };
-      }
-
-      if (purpose === 'job') {
-        if (style === 'lr') {
-          return {
-            primary: 'TOEIC',
-            alt: '대안: OPIc 병행',
-            period: '권장 준비 기간: 4 ~ 6주',
-            rationale: '교내 사후 검증, 졸업 요건, 국내 취업 서류에서 가장 널리 쓰입니다. 연수 직후 청해(LC) 감각이 살아 있을 때 공식 기출 중심으로 RC 시간 배분을 잡는 경로가 안정적입니다.',
-            tip: '지자체 청년 어학시험 응시료 지원 사업으로 실비 환급 여부를 확인하세요.',
-            targetSection: 'sec-05',
-            targetLang: 'en',
-            targetTab: 'toeic'
-          };
-        }
-        if (style === 'template') {
-          return {
-            primary: 'TOEIC Speaking',
-            alt: '대안: TOEIC',
-            period: '권장 준비 기간: 2 ~ 4주',
-            rationale: '출제 유형과 채점 기준이 명확해 정형화된 템플릿으로 단기간에 IM3~IH 이상을 확보하기 적합합니다. 국내 대기업·공기업에서 OPIc과 동등하게 인정됩니다.',
-            tip: '타이머가 포함된 무료 모의고사 영상으로 15초~60초 시간 감각을 맞추세요.',
-            targetSection: 'sec-05',
-            targetLang: 'en',
-            targetTab: 'ts'
-          };
-        }
-        if (style === 'story') {
-          return {
-            primary: 'OPIc',
-            alt: '대안: TOEIC Speaking',
-            period: '권장 준비 기간: 2 ~ 4주',
-            rationale: '서베이 기반 일상 주제를 자연스럽게 풀어내는 방식으로, 통암기보다 회화 감각과 스토리텔링에 강점이 있다면 IH~AL 도달이 빠릅니다.',
-            tip: '대학연합 OPIc(69,000원) 접수 시 시험 당일 재학증명서 원본을 꼭 챙기세요.',
-            targetSection: 'sec-05',
-            targetLang: 'en',
-            targetTab: 'opic'
-          };
-        }
-        return {
-          primary: 'TOEIC + OPIc 병행',
-          alt: '대안: TOEIC Speaking',
-          period: '권장 준비 기간: 6 ~ 8주',
-          rationale: '4영역 전반에 기반이 있다면 귀국 직후 OPIc으로 말하기 등급을 먼저 확보하고, 이어서 TOEIC으로 국내 채용 기본 서류 점수를 완성하는 구성이 효율적입니다.',
-          tip: 'OPIc으로 회화 감각을 고정한 뒤 TOEIC RC 독해로 넘어가는 순서가 유리합니다.',
-          targetSection: 'sec-05',
-          targetLang: 'en',
-          targetTab: 'toeic'
-        };
-      }
-
-      if (purpose === 'exchange') {
-        if (style === 'academic') {
-          return {
-            primary: 'TOEFL iBT',
-            alt: '대안: IELTS Academic',
-            period: '권장 준비 기간: 8 ~ 12주',
-            rationale: '미국·북미 협정 대학 교환학생과 학술 파견의 표준 시험입니다. 2026년 1월 개정으로 Reading·Listening이 적응형으로 바뀌고 시간이 2시간 이내로 단축되었습니다.',
-            tip: 'ETS TestReady 무료 문항으로 개정된 1~6점 척도와 신유형을 먼저 체험하세요.',
-            targetSection: 'sec-05',
-            targetLang: 'en',
-            targetTab: 'toefl'
-          };
-        }
-        return {
-          primary: 'IELTS Academic',
-          alt: '대안: TOEFL iBT',
-          period: '권장 준비 기간: 8 ~ 10주',
-          rationale: '영국·호주·캐나다·유럽권 교환학생과 글로벌 현장학습 후속 파견에 폭넓게 활용됩니다. 시험관과 1:1 인터뷰 방식의 스피킹을 선호하는 수험자에게 적합합니다.',
-          tip: '1개 영역만 목표 점수에 못 미치면 One Skill Retake 제도를 검토하세요.',
-          targetSection: 'sec-05',
-          targetLang: 'en',
-          targetTab: 'ielts'
-        };
-      }
-
-      /* 영어: 정규 유학 · 해외 현지 취업 */
-      if (style === 'academic' || style === 'lr') {
-        return {
-          primary: 'TOEFL iBT',
-          alt: '대안: IELTS Academic',
-          period: '권장 준비 기간: 10 ~ 16주',
-          rationale: '북미 정규 대학·대학원 진학 시 가장 널리 요구되는 학술 영어 평가입니다. 지원 기관의 최소 요구 점수(1~6점 및 0~120점 환산 기준, 영역별 컷 포함)를 먼저 확인한 뒤 계획을 세웁니다.',
-          tip: '응시료(USD 232)에 성적표 최대 4곳 무료 발송이 포함되어 있습니다.',
-          targetSection: 'sec-05',
-          targetLang: 'en',
-          targetTab: 'toefl'
-        };
-      }
-      return {
-        primary: 'IELTS (Academic / General)',
-        alt: '대안: TOEFL iBT',
-        period: '권장 준비 기간: 10 ~ 14주',
-        rationale: '영연방 정규 유학(Academic)과 해외 취업·이민(General Training) 목적을 명확히 구분해 응시합니다. 실제 의사소통과 에세이 논리 구성을 균형 있게 평가합니다.',
-        tip: '국내 정기시험은 컴퓨터 기반(CD IELTS)으로 시행하므로 영문 타이핑 속도를 미리 익히세요.',
-        targetSection: 'sec-05',
-        targetLang: 'en',
-        targetTab: 'ielts'
-      };
-    }
-
-    function renderRecommendation() {
-      var rec = computeRecommendation(currentLang, currentPurpose, currentStyle);
-      var box = document.getElementById('selector-output');
-      box.innerHTML =
-        '<p class="output-kicker">추천 응시 경로</p>' +
-        '<div class="output-header">' +
-          '<h3 class="output-primary">' + rec.primary + '<span class="output-alt">' + rec.alt + '</span></h3>' +
-          '<span class="output-period">' + rec.period + '</span>' +
-        '</div>' +
-        '<p class="output-rationale">' + rec.rationale + '</p>' +
-        '<div class="output-footer">' +
-          '<span class="output-tip">실무 팁: ' + rec.tip + '</span>' +
-          '<button type="button" class="btn-hairline no-print" onclick="jumpToGuide(\'' + rec.targetLang + '\', \'' + rec.targetTab + '\', \'' + rec.targetSection + '\')">' +
-            '해당 시험 독학 전략 보기' +
-          '</button>' +
-        '</div>';
-    }
-
-    function jumpToGuide(lang, tabId, sectionId) {
-      if (lang === 'en') {
-        activateEnTab(tabId);
-      } else {
-        activateJpTab(tabId);
-      }
-      var target = document.getElementById(sectionId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    document.querySelectorAll('#step-lang .selector-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        document.querySelectorAll('#step-lang .selector-btn').forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        currentLang = btn.getAttribute('data-lang');
-        renderRecommendation();
-      });
-    });
-
-    document.querySelectorAll('#step-purpose .selector-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        document.querySelectorAll('#step-purpose .selector-btn').forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        currentPurpose = btn.getAttribute('data-purpose');
-        renderRecommendation();
-      });
-    });
-
-    document.querySelectorAll('#step-style .selector-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        document.querySelectorAll('#step-style .selector-btn').forEach(function (b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        currentStyle = btn.getAttribute('data-style');
-        renderRecommendation();
-      });
-    });
-
-    /* =========================================================
-       5. SECTION 05: 공인영어 5종 독학 가이드 데이터 및 렌더링
-       ========================================================= */
-    var EN_GUIDES = [
-      {
-        id: 'opic',
-        label: 'OPIc (영어)',
-        summary: [
-          { k: '응시료', v: '84,000원 (대학연합 69,000원)' },
-          { k: '시간', v: '본시험 40분 (+OT 20분)' },
-          { k: '재응시 제한', v: '응시 다음 날부터 25일' }
-        ],
-        official: [
-          {
-            name: 'OPIc 공식 홈페이지',
-            url: 'https://www.opic.or.kr',
-            tag: '공식',
-            desc: '정기시험 접수, 공식 샘플 테스트 제공 및 만 19~22세 대상 나의 첫 오픽 상시 할인 안내.'
-          },
-          {
-            name: '대학연합 OPIc',
-            url: 'https://univ.opic.or.kr',
-            tag: '할인',
-            desc: '협약 대학 재학생·휴학생·졸업유예생 연 1회 69,000원 접수. 시험 당일 최근 발급한 재학·휴학증명서 실물 원본 지참 필수.'
-          }
-        ],
-        resources: [
-          {
-            name: '오픽노잼 (YouTube / 웹)',
-            url: 'https://www.opicnojam.com/',
-            tag: '무료',
-            desc: '단순 암기 대신 등급별 채점 기준, 핵심 결론(Main Point) 잡기, 자연스러운 말하기 구조 해설.'
-          },
-          {
-            name: '여우오픽 (YouTube)',
-            url: 'https://www.youtube.com/results?search_query=%EC%97%AC%EC%9A%B0%EC%98%A4%ED%94%BD',
-            tag: '무료',
-            desc: '실제 시험처럼 질문을 2회 반복 재생하는 최신 기출 기반 모의고사 영상.'
-          },
-          {
-            name: 'UR English 무료 모의고사',
-            url: 'https://opic.urenglish.co.kr/',
-            tag: '무료',
-            desc: '회원가입 없이 모의고사 5회분, 40분 타이머, 음원 재생 및 답변 녹음 기능 제공.'
-          },
-          {
-            name: 'WCT어학원 무료 모의고사',
-            url: 'https://app.wctstudy.com/opic/mock',
-            tag: '무료',
-            desc: '로그인 없이 Background Survey 맞춤 15문항 풀세트 실전 연습.'
-          },
-          {
-            name: '오픽업 / 링글 프랩',
-            url: 'https://www.opicup.com/',
-            tag: 'AI 체험·유료',
-            desc: '시험 1주 전 최종 점검용 AI 예상 등급·발음·문법 분석 도구.'
-          }
-        ],
-        strategies: [
-          '<strong>연수 에피소드를 서베이 만능 스토리로 연결:</strong> 해외 연수 중 겪은 숙소·카페·공원·대중교통·현지 여행 경험을 Background Survey 선택 항목(영화, 음악, 카페, 공원, 산책, 국내외 여행)에 녹여 외운 티 없이 자연스럽게 말합니다.',
-          '<strong>통암기 대신 키워드 3~4개 중심 발화:</strong> 문장 전체를 외우면 돌발 질문에서 막힙니다. 자주 가는 장소, 기억에 남는 일, 문제 해결 경험을 짧은 키워드 메모로만 정리해 입으로 풀어냅니다.',
-          '<strong>녹음 셀프 피드백 및 필러 습관화:</strong> 1분 30초~2분 분량으로 녹음해 과거 시제 누락과 긴 침묵을 점검하고, You know, Actually, To be honest 같은 추임새를 자연스럽게 섞습니다.',
-          '<strong>롤플레이 3단계 패턴 고정:</strong> 11~13번 롤플레이(정보 질문 3~4개 → 문제 설명과 대안 제시 → 유사 과거 경험)의 고정 도입 문장을 미리 입에 붙여둡니다.'
-        ],
-        shortPlan: '1~2주 단기 (IM2 목표): 서베이 조합 확정 후 유튜브로 답변 틀과 필러를 익히고, 무료 웹 모의고사로 15문항 시간 감각을 잡은 뒤 연수 경험 기반 만능 스토리 3개로 빈출 주제를 대응합니다.',
-        deepPlan: '3~4주 집중 (IH~AL 목표): 난이도 5-5·6-6 모의고사를 주 3~4회 풀이하며 녹음 피드백으로 시제·억양을 교정하고, 돌발·롤플레이 집중 훈련 후 시험 1주 전 최종 모의 점검을 마칩니다.'
-      },
-      {
-        id: 'toeic',
-        label: 'TOEIC',
-        summary: [
-          { k: '응시료', v: '52,500원 (정기 접수)' },
-          { k: '시간', v: '120분 (LC 45분 + RC 75분)' },
-          { k: '점수', v: '10 ~ 990점' }
-        ],
-        official: [
-          {
-            name: 'YBM TOEIC 공식 홈페이지',
-            url: 'https://exam.toeic.co.kr',
-            tag: '공식',
-            desc: '정기시험 일정 확인, 원서 접수, 규정 신분증 안내 및 성적 조회.'
-          }
-        ],
-        resources: [
-          {
-            name: '해커스영어 매일 토익 풀기',
-            url: 'https://www.hackers.co.kr',
-            tag: '무료',
-            desc: '매일 업데이트되는 LC/RC 기출 변형 문제와 해설 강의, 무료 학습 게시판.'
-          },
-          {
-            name: 'ETS 공식 기출문제집 활용',
-            url: 'https://exam.toeic.co.kr',
-            tag: '핵심 교재',
-            desc: '출제기관 성우 음성과 실제 난이도에 가장 근접한 공식 기출문제집 중심의 반복 풀이.'
-          },
-          {
-            name: '산타토익 (Santa)',
-            url: 'https://aitutor.santaclasses.com',
-            tag: 'AI 진단·유료',
-            desc: '초기 무료 진단테스트로 현재 예상 점수와 취약 파트를 파악하는 용도로 활용.'
-          }
-        ],
-        strategies: [
-          '<strong>RC 시간 배분 고정:</strong> Part 5·6을 합쳐 20분 이내로 끊어야 후반부 Part 7 다중 지문 독해에서 시간이 모자라지 않습니다.',
-          '<strong>기출문제집 중심 오답노트:</strong> 틀린 문제의 정답 근거를 문법 공식과 동의어 패러프레이징(Paraphrasing) 표현 중심으로 간결하게 기록합니다.',
-          '<strong>LC 쉐도잉 및 영국·호주 발음 적응:</strong> 연수 국가와 다른 발음(영국·호주·미국 혼용)에서 놓친 문장은 스크립트를 확인한 뒤 음성을 따라 읽으며 연음과 억양을 익힙니다.'
-        ],
-        shortPlan: '2~3주 단기 (700점대 목표): 빈출 어휘 암기와 Part 5 문법 공식 정리에 집중하고, 공식 기출 3~4회분을 시간 맞춰 풀며 오답을 반복 확인합니다.',
-        deepPlan: '6~8주 집중 (850점 이상 목표): 주 2~3회 120분 풀세트(OMR 마킹 포함)로 실전 지구력을 기르고, Part 7 연계 지문과 Part 2 우회 답변을 집중 보완합니다.'
-      },
-      {
-        id: 'ts',
-        label: 'TOEIC Speaking',
-        summary: [
-          { k: '응시료', v: '84,000원' },
-          { k: '시간', v: '약 20분 (11문항)' },
-          { k: '점수', v: '0 ~ 200점 (NL~AH 11등급)' }
-        ],
-        official: [
-          {
-            name: 'YBM TOEIC Speaking 공식 홈페이지',
-            url: 'https://www.toeicswt.co.kr',
-            tag: '공식',
-            desc: '시험 일정, 원서 접수, 공식 샘플 문항 및 ACTFL 11등급(NL~AH) 평가 기준 안내.'
-          }
-        ],
-        resources: [
-          {
-            name: '세이임 토익스피킹 (YouTube)',
-            url: 'https://www.youtube.com/results?search_query=%EC%84%B8%EC%9D%B4%EC%9E%84+%ED%86%A0%EC%9D%B5%EC%8A%A4%ED%94%BC%ED%82%B9',
-            tag: '무료',
-            desc: '파트별 실전 템플릿, 고득점 표현 정리 및 최신 출제 경향 해설.'
-          },
-          {
-            name: '제이크 토익스피킹 (YouTube)',
-            url: 'https://www.youtube.com/results?search_query=%EC%A0%9C%EC%9D%B4%ED%81%AC+%ED%86%A0%EC%9D%B5%EC%8A%A4%ED%94%BC%ED%82%B9',
-            tag: '무료',
-            desc: '실제 시험과 동일한 타이머가 포함된 모의고사 영상 및 답변 피드백.'
-          },
-          {
-            name: '해커스영어 토스 무료 자료',
-            url: 'https://www.hackers.co.kr',
-            tag: '무료',
-            desc: '파트별 빈출 문장과 사진 묘사 핵심 표현 정리.'
-          }
-        ],
-        strategies: [
-          '<strong>파트별 템플릿 고정:</strong> Part 2(사진 묘사)는 전체 장소 → 전경 인물 → 배경 사물 → 분위기 순서로 틀을 고정해 준비 시간 내 바로 발화합니다.',
-          '<strong>타이머 실전 훈련:</strong> 준비 시간과 답변 시간(15초·30초·45초·60초)을 실제와 동일하게 맞춰 시간 초과나 조기 종료를 방지합니다.',
-          '<strong>Part 5 만능 근거 확보:</strong> 시간 절약, 비용 효율, 협업, 건강 관리 등 다양한 의견 제시 문제에 적용되는 근거 5~6개를 미리 준비합니다.'
-        ],
-        shortPlan: '1~2주 단기 (IM2~IM3 목표): Part 1~4 기본 템플릿과 발음·강세 규칙을 익히고, 유튜브 타이머 모의고사 5회분을 반복 연습합니다.',
-        deepPlan: '3~4주 집중 (IH~AL 목표): Part 5 의견 제시에서 논리적 근거와 구체적 예시를 60초 안에 매끄럽게 전개하는 훈련과 녹음 교정을 병행합니다.'
-      },
-      {
-        id: 'ielts',
-        label: 'IELTS',
-        summary: [
-          { k: '응시료', v: '347,000원 (1과목 재시험 218,610원)' },
-          { k: '방식', v: '컴퓨터 IBT + 1:1 스피킹 인터뷰' },
-          { k: '점수', v: 'Band 1.0 ~ 9.0 (0.5 단위)' }
-        ],
-        official: [
-          {
-            name: '주한영국문화원 (British Council)',
-            url: 'https://www.britishcouncil.kr',
-            tag: '공식',
-            desc: '컴퓨터 IELTS 접수, One Skill Retake(한 과목 재시험) 안내 및 응시자 무료 학습 자료 제공.'
-          },
-          {
-            name: 'IDP 에듀케이션 IELTS',
-            url: 'https://ielts.idp.com',
-            tag: '공식',
-            desc: '시험 일정 조회, 접수 및 공식 준비 가이드·컴퓨터 시험 화면 체험 제공.'
-          }
-        ],
-        resources: [
-          {
-            name: 'IELTS Liz',
-            url: 'https://ieltsliz.com',
-            tag: '무료',
-            desc: '4개 영역별 출제 구조 설명, Writing Task 1·2 모델 답안 및 Speaking 빈출 주제.'
-          },
-          {
-            name: 'IELTS Advantage',
-            url: 'https://www.ieltsadvantage.com',
-            tag: '무료',
-            desc: 'Band 7.0 이상을 목표로 하는 Writing 논리 전개 및 Speaking 실전 전략.'
-          },
-          {
-            name: 'Cambridge IELTS 공식 기출 시리즈',
-            url: 'https://www.ielts.org',
-            tag: '핵심 교재',
-            desc: '실제 출제 스타일과 채점 기준을 가장 정확하게 반영하는 공식 기출 문제집.'
-          }
-        ],
-        strategies: [
-          '<strong>Academic vs General 및 컴퓨터 환경 적응:</strong> 유학·교환학생은 Academic, 해외 취업·이민은 General Training을 선택합니다. 국내 정기시험은 전면 컴퓨터 시행이므로 화면 하이라이트·메모 기능과 영문 타이핑 속도를 미리 익힙니다.',
-          '<strong>Writing Task 1·2 시간 배분:</strong> 총 60분 중 배점이 높은 Task 2(에세이)에 40분, Task 1(도표 분석·편지)에 20분을 배정해 미완성을 방지합니다.',
-          '<strong>Speaking 확장 답변 및 One Skill Retake 활용:</strong> 단답형으로 끝내지 않고 결론 → 이유 → 구체적 예시 순서로 대화를 이어갑니다. 1개 영역만 점수가 모자라면 60일 이내 One Skill Retake(218,610원) 적용 여부를 확인합니다.'
-        ],
-        shortPlan: '4~6주 단기 (Band 5.5~6.0 목표): Cambridge 기출로 Reading·Listening 유형을 익히고, Writing 기본 에세이 구조와 Speaking Part 1~2 빈출 토픽을 정리합니다.',
-        deepPlan: '8~12주 집중 (Band 6.5~7.5+ 목표): 4개 영역 주간 학습 루틴을 구축하고, Writing 첨삭과 Speaking 모의 인터뷰로 논리성·어휘 다양성을 끌어올립니다.'
-      },
-      {
-        id: 'toefl',
-        label: 'TOEFL iBT (2026 개정)',
-        summary: [
-          { k: '응시료', v: 'USD 232 (성적표 4곳 무료 발송)' },
-          { k: '방식', v: '적응형 IBT · 약 90~116분' },
-          { k: '점수', v: '1.0 ~ 6.0점 (전환기 0~120점 병기)' }
-        ],
-        official: [
-          {
-            name: 'ETS TOEFL 공식 사이트',
-            url: 'https://www.ets.org/toefl',
-            tag: '공식',
-            desc: '2026년 1월 개정 시험 구조(적응형 R·L, 1~6점 척도) 안내, 시험 일정 및 달러 기준 공식 접수.'
-          }
-        ],
-        resources: [
-          {
-            name: 'ETS TOEFL TestReady',
-            url: 'https://www.ets.org/toefl/test-takers/ibt/prepare.html',
-            tag: '공식 무료',
-            desc: 'ETS가 직접 제공하는 개정 유형 무료 연습 문제, 일일 학습 활동 및 영역별 피드백.'
-          },
-          {
-            name: '고우해커스 (goHackers)',
-            url: 'https://www.gohackers.com',
-            tag: '무료',
-            desc: '토플 보카, 학술 배경지식 자료, 시험 후기 및 영역별 독학 수기 아카이브.'
-          },
-          {
-            name: 'TST Prep (YouTube)',
-            url: 'https://www.youtube.com/results?search_query=TST+Prep+TOEFL',
-            tag: '무료',
-            desc: '개정 토플 유형별 전략, Speaking·Writing 아카데믹 템플릿 및 모의 테스트.'
-          }
-        ],
-        strategies: [
-          '<strong>적응형 Reading · Listening 전반부 정확도 집중:</strong> 2026년 1월 개정 이후 Reading과 Listening은 1단계 성적에 따라 2단계 난이도가 달라집니다. 초반 문항(단어 완성 Complete the Words, 일상 읽기 Read in Daily Life 포함)의 실수를 줄이는 훈련이 중요합니다.',
-          '<strong>신규 Writing 3과제 균형 대비:</strong> 문장 배열(Build a Sentence), 이메일 쓰기(Write an Email), 학술 토론(Academic Discussion)별로 간결한 문장 구조와 전환 표현을 미리 정리합니다.',
-          '<strong>개정 Speaking 실전 모의:</strong> 듣고 따라 말하기(Listen and Repeat)의 단기 기억·억양 유지와 가상 인터뷰(Take an Interview)의 즉각적 근거 제시를 타이머에 맞춰 연습합니다.'
-        ],
-        shortPlan: '4~6주 단기 (4.0~4.5점 / 환산 80점대 목표): ETS TestReady 무료 문항으로 2026 개정 화면과 적응형 흐름에 익숙해지고, 필수 학술 어휘와 이메일·토론 쓰기 기본 틀을 완성합니다.',
-        deepPlan: '8~12주 집중 (5.0점+ / 환산 95~100점+ 목표): 2시간 이내 실전 모의고사로 집중력을 훈련하고, 1단계 고득점 진입 정확도와 인터뷰·토론 논증 밀도를 끌어올립니다.'
-      }
-    ];
-
-    /* =========================================================
-       6. SECTION 06: 공인일본어 4종 독학 가이드 데이터 및 렌더링
-       ========================================================= */
-    var JP_GUIDES = [
-      {
-        id: 'jlpt',
-        label: 'JLPT (일본어능력시험)',
-        summary: [
-          { k: '응시료', v: 'N1~N3 75,000원 / N4~N5 60,000원' },
-          { k: '시행 주기', v: '연 2회 (7월·12월 첫째 일요일)' },
-          { k: '유효기간', v: '영구 유효 (채용처별 2년 기준 확인)' }
-        ],
-        official: [
-          {
-            name: 'JLPT 부산실시위원회 (대구·경북·영남)',
-            url: 'https://www.bsjlpt.or.kr',
-            tag: '영남권 공식',
-            desc: '대구·경북·부산·울산·경남 지역 고사장 원서 접수 및 수험표 출력. 계명문화대 재학생이 대구 고사장에 응시할 때 관할 여부를 가장 먼저 확인해야 합니다.'
-          },
-          {
-            name: 'JLPT 서울실시위원회 (수도권·중부·호남)',
-            url: 'https://www.jlpt.or.kr',
-            tag: '공식',
-            desc: '수도권·충청·강원·호남 권역 접수, 시험 규정 및 급수별 합격 기준 안내.'
-          }
-        ],
-        resources: [
-          {
-            name: 'JLPT 공식 샘플 문제 (국제교류기금)',
-            url: 'https://www.jlpt.jp/k/samples/forlearners.html',
-            tag: '공식 무료',
-            desc: 'N1~N5 급수별 공식 체험 문항, 정답표 및 청해 음원 무료 제공.'
-          },
-          {
-            name: 'NHK NEWS WEB EASY',
-            url: 'https://www3.nhk.or.jp/news/easy/',
-            tag: '무료',
-            desc: '모든 한자에 후리가나(요미가나)와 느린 속도 뉴스 음원을 제공하는 일본 공영방송 학습용 뉴스(N4~N2 독해·청해 필수).'
-          },
-          {
-            name: '국제교류기금 이로도리(Irodori) 온라인',
-            url: 'https://www.irodori-online.jpf.go.jp/',
-            tag: '공식 무료',
-            desc: '일본 생활·직장 상황 기반 무료 e-러닝 코스. 연수 귀국 후 기초 어휘와 청해 감각 유지에 적합.'
-          },
-          {
-            name: '코자리아 (KOJARIA)',
-            url: 'https://www.kojaria.co.kr/',
-            tag: '무료',
-            desc: 'JLPT 급수별 필수 단어, 상용 한자 음독·훈독, 문형 예문을 무료로 정리한 국내 학습 사이트.'
-          }
-        ],
-        strategies: [
-          '<strong>과락(기준점 미달) 방지 균형 학습:</strong> N1~N3는 총점 합격선(N1 100점, N2 90점, N3 95점 / 180점 만점)을 넘더라도 언어지식·독해·청해 중 어느 한 영역이 19/60점 미만이면 불합격합니다. 취약 영역을 방치하지 말아야 합니다.',
-          '<strong>연 2회 접수 일정 역산:</strong> 7월 시험은 보통 4월, 12월 시험은 보통 9월에 접수를 시작합니다. 정규 접수 기간을 놓치면 추가 접수 시 10% 수수료가 붙거나 고사장이 조기 마감됩니다.',
-          '<strong>한자는 문맥·숙어 단위로 암기:</strong> 개별 한자를 외우기보다 빈출 2자 숙어의 음독과 훈독을 예문과 함께 익혀 문자·어휘와 독해 속도를 동시에 끌어올립니다.',
-          '<strong>청해 즉시응답·과제이해 메모 훈련:</strong> 청해 2교시는 음원이 한 번만 재생됩니다. 선택지를 먼저 훑으며 핵심 조건(시간·장소·이유)을 짧은 기호로 메모하는 습관을 들입니다.'
-        ],
-        shortPlan: '4~6주 단기 (N3 · N2 기본 합격 목표): 공식 샘플 문항으로 급수 난이도를 진단하고, 빈출 문법·한자 요약집과 최신 기출 3~4회분을 실제 시간(N2 155분)에 맞춰 풀이합니다.',
-        deepPlan: '8~12주 집중 (N2 고득점 · N1 목표): NHK 뉴스 독해·청해를 매일 30분씩 누적하고, 중·장문 독해 근거 찾기 훈련과 청해 통합이해 파트 오답 분석을 주 3회 반복합니다.'
-      },
-      {
-        id: 'jpt',
-        label: 'JPT (일본어능력시험)',
-        summary: [
-          { k: '응시료', v: '51,000원 (협약 대학 41,000원)' },
-          { k: '시간', v: '95분 (청해 45분 + 독해 50분, 200문항)' },
-          { k: '시행 주기', v: '월 1~2회 · 유효기간 2년' }
-        ],
-        official: [
-          {
-            name: 'YBM JPT 공식 홈페이지',
-            url: 'https://www.jpt.co.kr',
-            tag: '공식',
-            desc: '월별 정기시험 일정 조회, 원서 접수, 성적 발표(약 10일 후) 및 공식 샘플 문항 안내. 교내 협약 대학 전용 할인 링크(41,000원) 제공 여부를 국제처·취업지원 공지에서 확인하세요.'
-          }
-        ],
-        resources: [
-          {
-            name: 'YBM JPT 공식 기출 샘플',
-            url: 'https://www.jpt.co.kr',
-            tag: '공식 무료',
-            desc: '청해 Part 1~4 및 독해 Part 5~8 유형별 출제 방식과 난이도 확인.'
-          },
-          {
-            name: '시사일본어 / 해커스일본어 무료 자료실',
-            url: 'https://www.japansisa.com',
-            tag: '무료',
-            desc: 'JPT 빈출 어휘, 한자 읽기·쓰기 문제, 파트별 문법 정리 및 무료 해설 강의.'
-          },
-          {
-            name: 'Quizlet (JPT 빈출 어휘·한자 세트)',
-            url: 'https://quizlet.com',
-            tag: '무료',
-            desc: '이동 시간에 JPT 고빈출 관용구와 헷갈리는 한자 음독을 플래시카드로 반복 점검.'
-          }
-        ],
-        strategies: [
-          '<strong>독해 50분 타임어택 배분:</strong> 독해 100문항을 50분 안에 풀어야 하므로 한 문제당 평균 30초입니다. Part 5(정답 찾기)·Part 6(오문 정정)을 18분 이내에 끊어 후반부 장문 독해 시간을 확보합니다.',
-          '<strong>청해 Part 1·2 소거법 활용:</strong> 사진 묘사와 짧은 질의응답에서 시제·주어·부정 표현이 어긋나는 선택지를 듣는 즉시 소거해 정답률을 높입니다.',
-          '<strong>JLPT 환산 기준 참고:</strong> 국내 기업 기준 JPT 600점대 후반~740점대는 JLPT N2 상응, 800점 이상은 N1 상응 수준으로 활용되는 경우가 많아 목표 점수를 구체적으로 잡습니다.'
-        ],
-        shortPlan: '3~4주 단기 (600점대 목표): 청해 빈출 일상 표현과 독해 Part 5·6 핵심 문법·한자를 집중 정리하고, 실전 모의고사 3회분으로 95분 마킹 리듬을 익힙니다.',
-        deepPlan: '6~8주 집중 (740~800점+ 목표): 주 2회 200문항 풀세트를 시간 재고 풀며, 오답 노트에서 유사 문형과 비즈니스 관용 표현, 장문 독해 속독 정확도를 끌어올립니다.'
-      },
-      {
-        id: 'sjpt',
-        label: 'SJPT (일본어 말하기)',
-        summary: [
-          { k: '응시료', v: '84,000원' },
-          { k: '시간', v: '본시험 약 30분 (+OT 20분, 26문항)' },
-          { k: '등급', v: 'Level 1 ~ Level 10 (유효기간 2년)' }
-        ],
-        official: [
-          {
-            name: 'YBM SJPT 공식 홈페이지',
-            url: 'https://www.ybmsjpt.co.kr',
-            tag: '공식',
-            desc: '정기시험 일정, 접수, Part 1~7(26문항) 평가 구조 및 Level 1~10 등급 기준 안내.'
-          }
-        ],
-        resources: [
-          {
-            name: 'SJPT 공식 샘플 테스트',
-            url: 'https://www.ybmsjpt.co.kr',
-            tag: '공식 무료',
-            desc: '파트별 질문 형식, 준비 시간 및 답변 제한 시간을 사전에 체험하는 공식 샘플.'
-          },
-          {
-            name: 'OJAD (온라인 일본어 악센트 사전 · 도쿄대)',
-            url: 'https://www.gavo.t.u-tokyo.ac.jp/ojad/',
-            tag: '무료',
-            desc: '동사·형용사 활용형별 고저 악센트와 자연스러운 억양을 원어민 음성으로 확인하는 필수 도구.'
-          },
-          {
-            name: '국제교류기금 마루고토(Marugoto) 온라인',
-            url: 'https://www.marugoto-online.jp/',
-            tag: '공식 무료',
-            desc: '일상·상황별 실용 회화 표현과 정중체 문장 구조를 단계별로 연습하는 무료 코스.'
-          }
-        ],
-        strategies: [
-          '<strong>정중체(<span class="jp">です・ます</span>) 일관성 유지:</strong> 말하다가 반말(보통체)과 정중체가 섞이면 감점 요인이 됩니다. 모든 파트를 정중체로 고정하고 상황 대응 파트에서는 기본 의뢰·사과 경어를 정확히 씁니다.',
-          '<strong>사진 묘사 시제 구분:</strong> 인물의 동작은 <span class="jp">〜ています</span>, 사물이 놓인 상태는 <span class="jp">〜てあります</span>로 구분해 Part 2·3 사진 묘사 정확도를 높입니다.',
-          '<strong>OJAD로 장음·촉음·억양 교정:</strong> 한국인이 자주 틀리는 장음 누락(<span class="jp">おばさん</span> vs <span class="jp">おばあさん</span>)과 촉음 길이를 녹음해 OJAD 음성과 대조합니다.'
-        ],
-        shortPlan: '2주 단기 (Level 5~6 목표): Part 1~4 단답·사진 묘사·그림 연결의 고정 문장 틀을 익히고, 준비 시간 직후 망설이지 않고 첫 문장을 내뱉는 타이머 연습을 반복합니다.',
-        deepPlan: '3~4주 집중 (Level 7+ 목표): Part 5~7 상황 대응과 의견 제시에서 결론 → 이유 → 구체적 예시를 자연스러운 경어로 전개하고, 녹음 파일로 발음·어미를 교정합니다.'
-      },
-      {
-        id: 'opic-jp',
-        label: 'OPIc 일본어',
-        summary: [
-          { k: '응시료', v: '84,000원 (대학연합 69,000원)' },
-          { k: '시간', v: '본시험 40분 (+OT 20분)' },
-          { k: '등급', v: 'NL ~ AL (상시 시행 · 2년)' }
-        ],
-        official: [
-          {
-            name: '대학연합 OPIc (일본어 할인 적용)',
-            url: 'https://univ.opic.or.kr',
-            tag: '할인',
-            desc: '영어와 동일하게 협약 대학 재학생·휴학생·졸업유예생 연 1회 69,000원 접수. 시험 당일 재학·휴학증명서 실물 원본 지참 필수.'
-          },
-          {
-            name: 'OPIc 공식 홈페이지 (일본어 안내)',
-            url: 'https://www.opic.or.kr',
-            tag: '공식',
-            desc: '상시 시험 일정 조회, 일본어 샘플 테스트 및 재응시 제한(25일) 규정 안내.'
-          }
-        ],
-        resources: [
-          {
-            name: '국제교류기금 이로도리(Irodori) 온라인',
-            url: 'https://www.irodori-online.jpf.go.jp/',
-            tag: '공식 무료',
-            desc: '일본 일상생활 대화 스크립트와 음성을 무료로 제공해 서베이 주제 답변 소재 확장에 유용.'
-          },
-          {
-            name: 'OJAD (온라인 일본어 악센트 사전)',
-            url: 'https://www.gavo.t.u-tokyo.ac.jp/ojad/',
-            tag: '무료',
-            desc: '자주 쓰는 연수 경험 문장의 억양과 문말 억양을 자연스럽게 다듬는 발음 점검 도구.'
-          },
-          {
-            name: 'NHK NEWS WEB EASY (음원 쉐도잉)',
-            url: 'https://www3.nhk.or.jp/news/easy/',
-            tag: '무료',
-            desc: '귀국 후 일본어 발화 속도와 청해 감각을 유지하는 매일 15분 쉐도잉 자료.'
-          }
-        ],
-        strategies: [
-          '<strong>일본 연수 실체험을 서베이 주제로 통합:</strong> 일본에서 직접 겪은 편의점·전철 이용, 맛집 방문, 기숙사 생활, 현지 친구와 대화한 에피소드를 서베이 주제(여행, 음식, 카페, 산책, 쇼핑)에 연결해 3~4개 만능 스토리로 정리합니다.',
-          '<strong>자연스러운 일본어 필러 활용:</strong> 침묵 대신 <span class="jp">そうですね</span>(그렇네요), <span class="jp">実は</span>(실은), <span class="jp">例えば</span>(예를 들어), <span class="jp">一番印象に残っているのは</span>(가장 기억에 남는 것은) 같은 연결 표현으로 말 흐름을 부드럽게 잇습니다.',
-          '<strong>롤플레이 질문·대안 제시 고정:</strong> 11~13번 롤플레이에서 상대에게 3~4가지 정보를 정중히 묻는 표현(<span class="jp">〜について教えていただけますか</span>)과 문제 발생 시 대안을 제안하는 문장을 미리 입에 익힙니다.'
-        ],
-        shortPlan: '1~2주 단기 (IM2 목표): 서베이 주제 확정 후 일본 연수 에피소드 3개를 정중체 키워드로 정리하고, 40분 모의 발화 녹음으로 끊김 없이 1분 이상 말하는 감각을 잡습니다.',
-        deepPlan: '3~4주 집중 (IH~AL 목표): 시제 변화(과거 경험 vs 현재 습관 비교), 돌발 주제 대응, 롤플레이 문제 해결 패턴을 반복 훈련하고 억양·필러 자연스러움을 교정합니다.'
-      }
-    ];
-
-    function buildGuidePanelsHtml(guides, prefix) {
-      return guides.map(function (guide, idx) {
-        var activeClass = idx === 0 ? ' active' : '';
-
-        var summaryHtml = guide.summary.map(function (s) {
-          return '<span><strong>' + s.k + '</strong> ' + s.v + '</span>';
-        }).join('');
-
-        var officialHtml = guide.official.map(function (item) {
-          return (
-            '<li class="resource-item">' +
-              '<div class="resource-name">' +
-                '<a href="' + item.url + '" target="_blank" rel="noopener noreferrer">' + item.name + '</a>' +
-                '<span class="resource-tag">[' + item.tag + ']</span>' +
-              '</div>' +
-              '<div class="resource-desc">' + item.desc + '</div>' +
-            '</li>'
-          );
-        }).join('');
-
-        var resourceHtml = guide.resources.map(function (item) {
-          return (
-            '<li class="resource-item">' +
-              '<div class="resource-name">' +
-                '<a href="' + item.url + '" target="_blank" rel="noopener noreferrer">' + item.name + '</a>' +
-                '<span class="resource-tag">[' + item.tag + ']</span>' +
-              '</div>' +
-              '<div class="resource-desc">' + item.desc + '</div>' +
-            '</li>'
-          );
-        }).join('');
-
-        var strategyHtml = guide.strategies.map(function (st) {
-          return '<li>' + st + '</li>';
-        }).join('');
-
+    function renderPickTable(lang) {
+      var picks = DATA[lang].picks;
+      document.getElementById('pick-tbody').innerHTML = picks.map(function (row) {
         return (
-          '<article class="exam-panel' + activeClass + '" id="' + prefix + '-panel-' + guide.id + '" role="tabpanel">' +
-            '<h3 class="exam-panel-print-heading">' + guide.label + ' 독학 사이트 및 실전 전략</h3>' +
-            '<div class="exam-summary-bar">' + summaryHtml + '</div>' +
-
-            '<div class="resource-group">' +
-              '<h4 class="resource-subheading">1. 공식 접수 및 할인 확인처</h4>' +
-              '<ul class="resource-list">' + officialHtml + '</ul>' +
-            '</div>' +
-
-            '<div class="resource-group">' +
-              '<h4 class="resource-subheading">2. 검증된 독학 사이트 · 채널</h4>' +
-              '<ul class="resource-list">' + resourceHtml + '</ul>' +
-            '</div>' +
-
-            '<div class="resource-group">' +
-              '<h4 class="resource-subheading">3. 실전 학습 전략</h4>' +
-              '<ol class="strategy-list">' + strategyHtml + '</ol>' +
-            '</div>' +
-
-            '<div class="resource-group">' +
-              '<h4 class="resource-subheading">4. 기간별 준비 흐름</h4>' +
-              '<div class="roadmap-grid">' +
-                '<div class="roadmap-col">' +
-                  '<p class="roadmap-label">단기 준비</p>' +
-                  '<p class="roadmap-text">' + guide.shortPlan + '</p>' +
-                '</div>' +
-                '<div class="roadmap-col">' +
-                  '<p class="roadmap-label">집중 준비</p>' +
-                  '<p class="roadmap-text">' + guide.deepPlan + '</p>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-          '</article>'
+          '<tr>' +
+            '<td>' + row.purpose + '</td>' +
+            '<td><button type="button" class="cell-btn-link" onclick="jumpToExam(\'' + row.targetId + '\')">' + row.exam + '</button></td>' +
+            '<td class="tabular">' + row.period + '</td>' +
+            '<td>' + row.reason + '</td>' +
+          '</tr>'
         );
       }).join('');
     }
 
-    function activateEnTab(targetId) {
-      document.querySelectorAll('[data-en-tab]').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-en-tab') === targetId);
-      });
-      document.querySelectorAll('#en-panels-container .exam-panel').forEach(function (panel) {
-        panel.classList.toggle('active', panel.id === 'en-panel-' + targetId);
-      });
+    function buildStudyPanelHtml(guide) {
+      var rowsHtml = guide.links.map(function (item) {
+        var tagClass = item.isDiscount ? 'tag-pill is-discount' : 'tag-pill';
+        return (
+          '<tr>' +
+            '<td><span class="' + tagClass + '">' + item.tag + '</span></td>' +
+            '<td class="cell-strong"><a href="' + item.url + '" target="_blank" rel="noopener noreferrer">' + item.name + '</a></td>' +
+            '<td>' + item.desc + '</td>' +
+          '</tr>'
+        );
+      }).join('');
+
+      var tipsHtml = guide.tips.map(function (t) {
+        return '<li>' + t + '</li>';
+      }).join('');
+
+      return (
+        '<div class="table-wrap">' +
+          '<table class="spec-table compact">' +
+            '<thead><tr><th style="width:96px;">구분</th><th style="width:230px;">사이트 · 채널</th><th>활용 포인트</th></tr></thead>' +
+            '<tbody>' + rowsHtml + '</tbody>' +
+          '</table>' +
+        '</div>' +
+        '<div class="study-tips-box">' +
+          '<h3 class="study-tips-title">' + guide.label + ' 핵심 공부법 3가지</h3>' +
+          '<ol class="study-tips-list">' + tipsHtml + '</ol>' +
+        '</div>'
+      );
     }
 
-    function activateJpTab(targetId) {
-      document.querySelectorAll('[data-jp-tab]').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-jp-tab') === targetId);
+    function renderStudySection(lang) {
+      var guides = DATA[lang].guides;
+      var activeId = currentTabByLang[lang];
+
+      var tabsEl = document.getElementById('exam-tabs');
+      tabsEl.innerHTML = guides.map(function (g) {
+        var isActive = g.id === activeId;
+        return (
+          '<button type="button" class="exam-tab' + (isActive ? ' active' : '') + '" role="tab" aria-selected="' + isActive + '" data-exam-id="' + g.id + '">' +
+            g.label +
+          '</button>'
+        );
+      }).join('');
+
+      tabsEl.querySelectorAll('.exam-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentTabByLang[lang] = btn.getAttribute('data-exam-id');
+          renderStudySection(lang);
+        });
       });
-      document.querySelectorAll('#jp-panels-container .exam-panel').forEach(function (panel) {
-        panel.classList.toggle('active', panel.id === 'jp-panel-' + targetId);
-      });
+
+      var activeGuide = guides.find(function (g) { return g.id === activeId; }) || guides[0];
+      document.getElementById('study-panel').innerHTML = buildStudyPanelHtml(activeGuide);
     }
 
-    document.querySelectorAll('[data-en-tab]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        activateEnTab(btn.getAttribute('data-en-tab'));
+    function setLanguage(lang) {
+      currentLang = lang;
+      var sw = document.getElementById('lang-switch');
+      sw.setAttribute('data-active', lang);
+      sw.querySelectorAll('.segmented-btn').forEach(function (btn) {
+        var isMatch = btn.getAttribute('data-lang') === lang;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
       });
-    });
 
-    document.querySelectorAll('[data-jp-tab]').forEach(function (btn) {
+      renderCompareTable(lang);
+      renderPickTable(lang);
+      renderStudySection(lang);
+    }
+
+    function jumpToExam(examId) {
+      currentTabByLang[currentLang] = examId;
+      renderStudySection(currentLang);
+      var el = document.getElementById('sec-study');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.querySelectorAll('#lang-switch .segmented-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        activateJpTab(btn.getAttribute('data-jp-tab'));
+        setLanguage(btn.getAttribute('data-lang'));
       });
     });
 
     /* =========================================================
-       7. SECTION 07: 응시 전 필수 체크리스트 (localStorage 저장)
+       4. 인쇄 전용 전체 뷰 생성 (영어 5종 + 일본어 4종 모두 포함)
        ========================================================= */
-    var CHECKLIST_STORAGE_KEY = 'kmcu_global_lang_guide_v2';
+    function renderPrintView() {
+      var parts = ['en', 'jp'].map(function (lang) {
+        var info = DATA[lang];
+        var compareRows = info.compare.map(function (r) {
+          return '<tr><td class="cell-strong">' + r.name + '</td><td>' + r.area + '</td><td>' + r.format + '</td><td>' + r.score + '</td><td>' + r.fee + '</td><td>' + r.cycle + '</td><td>' + r.usage + '</td></tr>';
+        }).join('');
+
+        var guideBlocks = info.guides.map(function (g) {
+          return '<div style="margin-top:14px;">' + buildStudyPanelHtml(g) + '</div>';
+        }).join('');
+
+        return (
+          '<section class="guide-section">' +
+            '<h2 class="section-title" style="margin-bottom:10px;">' + info.compareTitle + '</h2>' +
+            '<div class="table-wrap"><table class="spec-table">' +
+              '<thead><tr><th>시험명</th><th>평가 영역</th><th>방식 · 시간</th><th>점수 · 등급</th><th>응시료</th><th>유효기간 · 주기</th><th>주요 용도</th></tr></thead>' +
+              '<tbody>' + compareRows + '</tbody>' +
+            '</table></div>' +
+            '<p class="section-footnote">' + info.footnote + '</p>' +
+            guideBlocks +
+          '</section>'
+        );
+      }).join('');
+
+      document.getElementById('print-container').innerHTML = parts;
+    }
+
+    /* =========================================================
+       5. SECTION 04: 접수 전 필수 확인 5항목 (localStorage 저장)
+       ========================================================= */
+    var CHECKLIST_KEY = 'kmcu_lang_guide_simple_v1';
     var CHECKLIST_ITEMS = [
-      '교내 글로벌 프로그램 사후 검증·졸업·취업·후속 파견처의 인정 시험 종류와 최소 기준 점수 확인',
-      '대학연합 OPIc 할인(영어·일본어 공통 69,000원), 협약 대학 JPT 할인, 지자체 청년 어학 응시료 지원 사업 조회',
-      'JLPT 응시 예정 시 연 2회(7월·12월) 접수 마감일과 희망 고사장 관할 위원회(부산실시위원회 vs 서울실시위원회) 확인',
-      '시험 당일 지참할 규정 실물 신분증과 대학연합 OPIc 응시 시 최근 발급한 재학·휴학증명서 실물 원본 준비',
-      'OPIc 재응시 제한(25일)과 성적 발표일을 제출 마감일에서 역산해 여유 일정 확보',
-      '공식 샘플 테스트 또는 무료 모의고사로 시험 화면·녹음 방식·시간 배분(적응형·타이머 포함) 사전 점검',
-      '연수 에피소드 기반 말하기 만능 스토리·정중체 표현·오답노트 최종 정리 완료'
+      '제출처 인정 시험과 유효기간 확인 (JLPT도 채용처별 최근 2년 제한 여부 확인)',
+      '재학생 할인 확인: 대학연합 OPIc(영·일 연 1회 69,000원), 대학 제휴 JPT, 지자체 응시료 지원',
+      '당일 준비물: 규정 실물 신분증 + 대학연합 OPIc 응시 시 재학(휴학)증명서 실물 원본',
+      '일정·권역 주의: OPIc 25일 재응시 제한, JLPT 연 2회 접수일 및 영남권 부산실시위원회(bsjlpt.or.kr) 확인',
+      '공식 샘플 테스트로 시험 화면·타이머·마이크 환경 사전 점검'
     ];
 
-    function loadChecklistState() {
+    function loadChecks() {
       try {
-        var raw = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+        var raw = localStorage.getItem(CHECKLIST_KEY);
         if (raw) {
-          var parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length === CHECKLIST_ITEMS.length) {
-            return parsed;
-          }
+          var arr = JSON.parse(raw);
+          if (Array.isArray(arr) && arr.length === CHECKLIST_ITEMS.length) return arr;
         }
-      } catch (e) {
-        /* localStorage 접근 불가 환경 무시 */
-      }
+      } catch (e) {}
       return CHECKLIST_ITEMS.map(function () { return false; });
     }
 
-    function saveChecklistState(state) {
+    var checkState = loadChecks();
+
+    function saveChecks() {
       try {
-        localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        /* 저장 오류 무시 */
-      }
+        localStorage.setItem(CHECKLIST_KEY, JSON.stringify(checkState));
+      } catch (e) {}
     }
 
-    var checklistState = loadChecklistState();
-
     function renderChecklist() {
-      var listEl = document.getElementById('checklist-list');
-      var statusEl = document.getElementById('checklist-status');
-      var completedCount = checklistState.filter(Boolean).length;
-
-      statusEl.textContent = '완료 ' + completedCount + ' / ' + CHECKLIST_ITEMS.length;
-
-      listEl.innerHTML = CHECKLIST_ITEMS.map(function (text, idx) {
-        var checked = checklistState[idx];
+      var done = checkState.filter(Boolean).length;
+      document.getElementById('checklist-count').textContent = '완료 ' + done + ' / ' + CHECKLIST_ITEMS.length;
+      var ul = document.getElementById('checklist');
+      ul.innerHTML = CHECKLIST_ITEMS.map(function (text, idx) {
+        var checked = checkState[idx];
         return (
           '<li class="checklist-item' + (checked ? ' is-done' : '') + '">' +
             '<label class="checklist-label">' +
-              '<input type="checkbox" class="checklist-box" data-check-idx="' + idx + '"' + (checked ? ' checked' : '') + ' />' +
+              '<input type="checkbox" class="checklist-box" data-idx="' + idx + '"' + (checked ? ' checked' : '') + ' />' +
               '<span class="checklist-text">' + text + '</span>' +
             '</label>' +
           '</li>'
         );
       }).join('');
 
-      listEl.querySelectorAll('.checklist-box').forEach(function (box) {
+      ul.querySelectorAll('.checklist-box').forEach(function (box) {
         box.addEventListener('change', function () {
-          var i = parseInt(box.getAttribute('data-check-idx'), 10);
-          checklistState[i] = box.checked;
-          saveChecklistState(checklistState);
+          checkState[parseInt(box.getAttribute('data-idx'), 10)] = box.checked;
+          saveChecks();
           renderChecklist();
         });
       });
     }
 
     document.getElementById('checklist-reset').addEventListener('click', function () {
-      checklistState = CHECKLIST_ITEMS.map(function () { return false; });
-      saveChecklistState(checklistState);
+      checkState = CHECKLIST_ITEMS.map(function () { return false; });
+      saveChecks();
       renderChecklist();
     });
 
-    /* =========================================================
-       8. 인쇄 시 FAQ 전체 자동 펼침 처리
-       ========================================================= */
-    window.addEventListener('beforeprint', function () {
-      document.querySelectorAll('#faq-list details').forEach(function (el) {
-        el.setAttribute('open', '');
-      });
-    });
-
-    /* =========================================================
-       9. 데스크톱 목차 및 모바일 내비게이션 스크롤스파이
-       ========================================================= */
-    function initScrollSpy() {
-      var sections = Array.prototype.slice.call(document.querySelectorAll('.report-section'));
-      var desktopLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
-      var mobileLinks = Array.prototype.slice.call(document.querySelectorAll('.mobile-toc-link'));
-
-      function setActive(id) {
-        desktopLinks.forEach(function (link) {
-          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-        });
-        mobileLinks.forEach(function (link) {
-          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-        });
-      }
-
-      if ('IntersectionObserver' in window) {
-        var observer = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              setActive(entry.target.id);
-            }
-          });
-        }, {
-          rootMargin: '-20% 0px -65% 0px',
-          threshold: 0
-        });
-
-        sections.forEach(function (sec) {
-          observer.observe(sec);
-        });
-      }
-    }
-
-    /* =========================================================
-       초기 렌더링 실행
-       ========================================================= */
-    renderBarCharts('all');
-    renderMatrix('all');
-    renderRecommendation();
-    document.getElementById('en-panels-container').innerHTML = buildGuidePanelsHtml(EN_GUIDES, 'en');
-    document.getElementById('jp-panels-container').innerHTML = buildGuidePanelsHtml(JP_GUIDES, 'jp');
+    /* 초기 렌더링 */
+    setLanguage('en');
+    renderPrintView();
     renderChecklist();
-    initScrollSpy();
   </script>
 </body>
 </html>

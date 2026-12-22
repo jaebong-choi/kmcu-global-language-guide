@@ -1,172 +1,124 @@
 ---
-project: "계명문화대학교 글로벌 프로그램 귀국생 공인어학시험(영어·일본어) 안내 가이드"
-reference_base: "VoltAgent/awesome-design-md — Notion (문서·가이드형 체계)"
+project: "계명문화대학교 공인 어학시험(영어·일본어) 비교 및 독학 안내"
+reference_base: "bowen31337/apple-design (Apple HIG 8pt Grid & SF Optics) + KMCU Single Brand Accent"
 version: "2026.12"
 tokens:
   colors:
     bg_canvas: "#FFFFFF"
-    bg_surface: "#F7F7F5"
-    ink_primary: "#191919"
-    ink_secondary: "#3E4A52"
-    ink_muted: "#6B7280"
-    border_hairline: "#E5E4E0"
-    border_strong: "#191919"
+    bg_grouped: "#F5F5F7"
+    ink_primary: "#1D1D1F"
+    ink_secondary: "#515154"
+    ink_muted: "#6E6E73"
+    separator: "#D2D2D7"
+    separator_light: "#E8E8ED"
     accent_primary: "#C8102E"
     accent_soft: "#FDF2F4"
-    bar_neutral: "#3E4A52"
   typography:
-    font_sans: '"Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans JP", "Malgun Gothic", sans-serif'
-    body_desktop: "16.5px"
-    body_mobile: "16px"
-    line_height_body: 1.72
-    h1_desktop: "32px"
-    h1_mobile: "24px"
+    font_sans: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans JP", "Malgun Gothic", sans-serif'
+    h1_desktop: "38px"
+    h1_mobile: "26px"
     h2_desktop: "22px"
     h2_mobile: "19px"
-    h3_size: "16px"
+    body_size: "16px"
+    line_height_body: 1.65
     word_break: "keep-all"
     numeric_variant: "tabular-nums"
   geometry:
-    radius_base: "4px"
+    radius_base: "8px"
+    grid_unit: "8px"
+    touch_target_min: "44px"
     shadow: "none"
+  motion:
+    ease_apple: "cubic-bezier(0.32, 0.72, 0, 1)"
+    animated_properties: ["transform", "opacity"]
   layout:
-    max_width: "1120px"
-    toc_width: "236px"
-    main_max_width: "830px"
-    grid_gap: "54px"
-    breakpoint_tablet: "960px"
+    max_width: "980px"
+    breakpoint_tablet: "768px"
     breakpoint_mobile: "640px"
 ---
 
-# DESIGN.md — 계명문화대학교 글로벌 프로그램 귀국생 공인어학시험 안내 가이드
+# DESIGN.md — 계명문화대학교 공인 어학시험 비교 및 독학 안내
 
 ## 프로젝트 목적 (3줄 정의)
 
-1. **대상 독자**: 계명문화대학교 글로벌 프로그램(파란사다리, 전문대학 글로벌 현장학습, 국외외국어연수 SAP, 영미권·일본 단기 어학연수 등)을 마치고 귀국한 재학생.
-2. **핵심 행동 하나**: 귀국 후 현지 감각이 남아 있는 4~8주 이내에 본인 목적에 맞는 영어 또는 일본어 공인시험 하나를 정하고, 대학연합 할인·무료 독학 사이트를 확인한 뒤 공식 접수처로 이동하거나 A4 안내문(PDF/인쇄)으로 저장하는 것.
-3. **실제 자료**: 계명문화대학교 공식 심볼마크·워드마크, 2026년 각 시험 주관처(ETS, YBM, ACTFL/멀티캠퍼스, 주한영국문화원·IDP, JLPT 서울·부산실시위원회) 현행 규정 기준 영어 5종(OPIc·TOEIC·TOEIC Speaking·IELTS·TOEFL iBT) 및 일본어 4종(JLPT·JPT·SJPT·OPIc 일본어) 공식 정보.
+1. **대상 독자**: 공인 영어·일본어 시험을 준비하는 계명문화대학교 재학생.
+2. **핵심 행동 하나**: 목적에 맞는 시험을 표로 빠르게 비교해 고르고, 재학생 할인과 무료 독학 사이트 링크를 바로 확인하는 것.
+3. **실제 자료**: 계명문화대학교 공식 워드마크·심볼마크와 2026년 각 시험 주관처(ETS, YBM, ACTFL/멀티캠퍼스, 주한영국문화원·IDP, JLPT 실시위원회) 현행 규정 기준 영어 5종·일본어 4종 정보.
 
-> **기준 시스템 적용 메모**: `VoltAgent/awesome-design-md`의 `Notion` 문서·가이드 체계를 출발점으로 삼아 차분한 여백, 얇은 헤어라인 구분선, 읽기 편한 문서 위계만 가져왔습니다. 원본의 보라색 CTA와 파스텔 카드 색상은 모두 제거하고, 계명문화대학교 공식 크림슨 레드(`#C8102E`) 단일 강조색과 워드마크 다크 슬레이트(`#3E4A52`) 중립 잉크 체계로 재설계했습니다.
+> **기준 시스템 적용 메모**: `bowen31337/apple-design`의 Apple HIG 원칙(8pt 간격 그리드, SF 옵티컬 타이포그래피, `#1D1D1F` / `#F5F5F7` 중립 표면, `44px` 터치 타겟, 슬라이딩 세그먼트 컨트롤)을 출발점으로 삼고, 계명문화대학교 공식 크림슨(`#C8102E`) 단일 강조색과 `landing-design-md`의 무블러·무그림자·단일 모서리 반경(`8px`) 규칙을 결합했습니다.
 
 ---
 
 ## 1. 시각 테마 및 분위기 (Visual Theme & Atmosphere)
 
-- **구체적 레퍼런스**: 대학 국제처에서 발행하는 인쇄용 사후 어학 안내 책자처럼 여백이 정돈되고 수치가 또렷한 문서.
-- **표면 철학**: 흰색 종이 바탕(`#FFFFFF`) 위에 아주 옅은 웜 그레이 보조 표면(`#F7F7F5`)과 `1px` / `2px` 실선만으로 영역을 나눕니다. 장식적 배경 그래픽, 그라데이션, 그림자, 유리 블러 효과를 쓰지 않습니다.
-- **정보 밀도 리듬**: 표제부와 핵심 메시지 구간은 여백을 넓게 두고, 비교 매트릭스와 시험별 독학 디렉토리는 읽기 흐름이 끊기지 않도록 촘촘하게 정렬합니다.
+- **구체적 레퍼런스**: Apple 제품 사양 비교 페이지처럼 불필요한 설명과 장식을 걷어내고 표와 여백만으로 정보가 바로 읽히는 안내 문서.
+- **표면 구성**: 순백 바탕(`#FFFFFF`)과 Apple 라이트 그레이 표면(`#F5F5F7`), 얇은 헤어라인(`#D2D2D7`, `#E8E8ED`)만으로 영역을 구분합니다.
 
 ---
 
 ## 2. 색상 팔레트 및 역할 (Color Palette & Roles)
 
-강조 색상은 계명문화대학교 심볼마크에서 가져온 **크림슨 레드(`#C8102E`) 하나만** 사용합니다.
-
 | 역할 | CSS 변수 | Hex 값 | 사용처 |
 |---|---|---|---|
-| 기본 배경 | `--bg-canvas` | `#FFFFFF` | 전체 페이지 바탕, 기본 버튼·입력 배경 |
-| 보조 표면 | `--bg-surface` | `#F7F7F5` | 표 헤더, 선택 진단 결과 패널, 요약 박스 |
-| 주 잉크 | `--ink-primary` | `#191919` | 문서·섹션 제목, 핵심 수치, 표 첫 열 |
-| 보조 잉크 | `--ink-secondary` | `#3E4A52` | 본문 문단, 설명 텍스트(KMCU 워드마크 슬레이트 톤) |
-| 약한 잉크 | `--ink-muted` | `#6B7280` | 단위 표기, 각주, 메타 정보, 완료된 체크 항목 |
-| 기본 구분선 | `--border-hairline` | `#E5E4E0` | 섹션 경계, 표 행 구분선, 입력 테두리 |
-| 강조 구분선 | `--border-strong` | `#191919` | 표제부 하단, 표 상단, 체크리스트 상단 `2px` 선 |
-| 단일 강조색 | `--accent-primary` | `#C8102E` | 메인 CTA 버튼, 활성 탭 하단선, 대학연합 할인 강조 수치 |
-| 옅은 강조 배경 | `--accent-soft` | `#FDF2F4` | 할인·핵심 주의 라벨 배경(극히 제한적 사용) |
-| 차트 중립 막대 | `--bar-neutral` | `#3E4A52` | 응시료·소요 시간 수평 막대 차트 기본 바 |
+| 기본 배경 | `--bg-canvas` | `#FFFFFF` | 페이지 바탕, 표 셀, 세그먼트 활성 카드 |
+| 보조 표면 | `--bg-grouped` | `#F5F5F7` | 세그먼트 트랙, 표 헤더, 독학 요약 배경 |
+| 주 잉크 | `--ink-primary` | `#1D1D1F` | 제목, 시험명, 핵심 수치 |
+| 보조 잉크 | `--ink-secondary` | `#515154` | 본문, 표 내용, 학습 요령 |
+| 약한 잉크 | `--ink-muted` | `#6E6E73` | 각주, 부가 정보, 완료된 항목(WCAG AA 충족) |
+| 기본 구분선 | `--separator` | `#D2D2D7` | 섹션 경계, 버튼·세그먼트 테두리 |
+| 옅은 구분선 | `--separator-light` | `#E8E8ED` | 표 행 구분선 |
+| 단일 강조색 | `--accent-primary` | `#C8102E` | 활성 탭 하단선, 대학연합 할인 금액, 링크 호버 |
+| 옅은 강조 배경 | `--accent-soft` | `#FDF2F4` | 할인 강조 뱃지(제한적 사용) |
 
 ---
 
 ## 3. 타이포그래피 규칙 (Typography Rules)
 
-- **단일 산세리프 체계**: 세리프 혼용을 배제하고 `Pretendard Variable`을 기본 서체로 사용합니다. 일본어 표기(`日本語`, 문형·필러 예시)를 위해 `Noto Sans JP`를 보조 폴백에 포함합니다.
-- **한글 조판 필수 규칙**:
-  - 모든 본문과 제목, 표 셀에 `word-break: keep-all`과 `overflow-wrap: break-word`를 적용합니다.
-  - 한글 텍스트에는 대문자식 넓은 양수 자간(`letter-spacing > 0`)을 쓰지 않습니다.
-  - 금액, 시험 시간, 점수, 등급, 날짜 등 모든 숫자 영역에 `font-variant-numeric: tabular-nums`를 적용합니다.
+- **SF 옵티컬 스케일 + 한글 `Pretendard` + 일본어 `Noto Sans JP`**: 큰 제목일수록 자간을 좁히고(`-0.03em`), 본문과 표는 읽기 편한 간격을 유지합니다.
+- **한글 조판 필수 규칙**: `word-break: keep-all`, `overflow-wrap: break-word`, 숫자·금액·기간 `font-variant-numeric: tabular-nums`, 한글 양수 자간 금지.
 
-| 계층 | 데스크톱 크기 | 모바일 크기 | 굵기 | 줄간격 | 자간 |
+| 계층 | 데스크톱 | 모바일 | 굵기 | 줄간격 | 자간 |
 |---|---|---|---|---|---|
-| 문서 제목 (`H1`) | `32px` | `24px` | `700` | `1.30` | `-0.025em` |
-| 섹션 제목 (`H2`) | `22px` | `19px` | `700` | `1.38` | `-0.02em` |
-| 하위 제목 (`H3`) | `16px` | `15.5px` | `700` | `1.45` | `-0.01em` |
-| 본문 (`body`) | `16.5px` | `16px` | `400` | `1.72` | `-0.005em` |
-| 표·리소스 본문 | `14.5px` | `14px` | `400` | `1.60` | `0` |
-| 메타·각주 | `13px` | `12.5px` | `400` | `1.55` | `0` |
-| 영문 섹션 번호 (`SECTION 01`) | `12px` | `11.5px` | `700` | `1.40` | `0.04em` |
+| 문서 제목 (`H1`) | `38px` | `26px` | `700` | `1.22` | `-0.03em` |
+| 섹션 제목 (`H2`) | `22px` | `19px` | `700` | `1.32` | `-0.02em` |
+| 본문 (`body`) | `16px` | `15.5px` | `400` | `1.65` | `-0.005em` |
+| 표·링크 목록 | `14.5px` | `14px` | `400` | `1.55` | `0` |
+| 각주·메타 | `13px` | `12.5px` | `400` | `1.50` | `0` |
 
 ---
 
-## 4. 컴포넌트 스타일 (Component Stylings)
+## 4. 컴포넌트 스타일 및 모션 (Components & Motion)
 
-모든 컴포넌트의 모서리 반경은 **`--radius-base: 4px` 하나로 통일**합니다.
-
-- **메인 행동 버튼 (Primary CTA, 페이지 내 1개)**: `background: #C8102E`, `color: #FFFFFF`, `border: 1px solid #C8102E`, `border-radius: 4px`, `padding: 11px 20px`, `font-weight: 600`. 호버 시 `#A50D26`.
-- **보조 헤어라인 버튼 (인쇄·바로가기 등)**: `background: #FFFFFF`, `color: #191919`, `border: 1px solid #191919`, `border-radius: 4px`. 호버 시 `#191919` 배경에 흰색 글자.
-- **언더라인 탭 / 필터**: 하단 `1px solid #E5E4E0` 위에 `2px` 하단선으로 활성 상태(`#C8102E`)를 표시합니다. 알약형(pill) 배경 버튼을 쓰지 않습니다.
-- **선택 진단 버튼**: `1px solid #E5E4E0`, `border-radius: 4px`, 왼쪽 정렬. 활성 시 테두리 `#191919`, 하단 `2px solid #C8102E`, 배경 `#F7F7F5`.
-- **비교 매트릭스 표**: 상단 `2px solid #191919`, 헤더 배경 `#F7F7F5`, 행 하단 `1px solid #E5E4E0`. 모바일에서는 `.table-scroll`로 가로 스크롤을 허용하고 안내 문구를 제공합니다.
-- **FAQ 아코디언 (`<details>`)**: 배경 상자 없이 상하 `1px solid #E5E4E0` 구분선과 단색 `+` / `−` 기호로 열고 닫습니다.
-- **체크리스트**: `18px x 18px` 커스텀 사각 체크박스(`border-radius: 4px`), 완료 시 `#191919` 채움 및 텍스트 취소선.
+- **단일 모서리 반경**: 모든 인터랙티브 요소·표 래퍼·세그먼트 컨트롤·체크박스는 `--radius-base: 8px` 하나로 통일합니다.
+- **최소 터치 타겟**: 세그먼트 버튼, 시험 탭, 체크리스트 행은 최소 `44px` 높이를 보장하고 `:focus-visible` 외곽선을 제공합니다.
+- **슬라이딩 세그먼트 컨트롤**: `transform: translateX(...)`와 Apple 스프링 감쇠 곡선(`cubic-bezier(0.32, 0.72, 0, 1)`)만 사용해 레이아웃 재계산 없이 부드럽게 전환합니다. `prefers-reduced-motion: reduce`에서는 전환 시간을 `0s`로 축소합니다.
 
 ---
 
 ## 5. 레이아웃 원칙 (Layout Principles)
 
-- **2단 문서 셸**: 최대 너비 `1120px`, 좌측 고정 목차(`236px`) + 우측 본문(`minmax(0, 830px)`), 간격 `54px`.
-- **정렬 원칙**: 표제부 포함 모든 본문과 표는 **왼쪽 정렬**을 기본으로 합니다.
-- **섹션별 구조 변주**: 같은 패턴을 반복하지 않고 내용에 맞는 형태를 선택합니다.
-  - 표제부: 워드마크 메타 바 + 단일 CTA + 4칸 KPI 스트립
-  - Section 01: 시기별 2트랙(영어권·일본권) 로드맵 테이블
-  - Section 02: 언어 전환 탭 + 2열 수평 막대 차트
-  - Section 03: 목적·언어 필터 + 9종 비교 매트릭스 표
-  - Section 04: 3단계 선택 진단기 + 동적 추천 결과 패널
-  - Section 05 / 06: 영어 5종·일본어 4종 독립 탭형 독학 디렉토리 + 2열 준비 흐름
-  - Section 07: 아코디언 FAQ + `localStorage` 체크리스트
+- **단일 중앙 컬럼(`max-width: 980px`)**: 좌측 사이드바 없이 표가 넉넉하게 펼쳐지는 단일 컬럼 구조, 본문·표 왼쪽 정렬.
+- **8pt 간격 그리드**: 모든 패딩·마진·갭을 `8px` 배수(`8, 16, 24, 32, 48, 64px`, 미세 보정 `4px`)로 맞춥니다.
+- **4개 핵심 블록 구성**: (1) 시험별 핵심 비교표 → (2) 목적별 빠른 선택표 → (3) 시험별 독학 사이트·공부법 3줄 → (4) 접수 전 필수 확인 5항목.
 
 ---
 
-## 6. 깊이 및 구분선 체계 (Depth & Elevation)
+## 6. 깊이 및 구분선 (Depth & Elevation)
 
-- `box-shadow: none`을 전역 적용합니다.
-- 위계는 그림자 대신 선 두께(`1px` 기본선, `2px` 섹션·표 상단선, `3px` 추천 결과 좌측 크림슨 바)와 표면 명도 차이(`#FFFFFF` vs `#F7F7F5`)로 표현합니다.
+- `box-shadow: none`, `backdrop-filter` 미사용.
+- 영역 구분은 `#FFFFFF` / `#F5F5F7` 배경 대비와 `1px solid #D2D2D7` / `#E8E8ED` 헤어라인으로만 처리합니다.
 
 ---
 
 ## 7. 하지 않을 것 — AI 티 금지 목록 (Don'ts)
 
-### 시각
-- 보라·파랑 그라데이션 배경, 그라데이션 글자를 쓰지 않는다.
-- 유리 효과(`backdrop-filter: blur`), 부드러운 카드 그림자, 과하게 둥근 모서리를 쓰지 않는다. 모서리 반경은 `4px` 하나로 통일한다.
-- 이모지와 ✨ 반짝이·별표 아이콘을 쓰지 않는다. 아이콘이 꼭 필요하면 1.5px 선 굵기의 단색 인라인 SVG만 최소한으로 쓴다.
-- 의미 없는 추상 도형, 물결 배경, AI 합성 배경을 넣지 않는다.
-- 모든 섹션을 가운데 정렬하지 않는다.
-
-### 레이아웃
-- '아이콘 + 제목 + 두 줄 설명' 3열 카드 섹션을 기본값으로 쓰지 않는다.
-- 섹션마다 같은 높이와 같은 패턴을 반복하지 않는다.
-- 실제 숫자(응시료, 시험 시간, 유효기간, 할인 조건)를 숨기지 않고 첫 화면 가까이에 둔다.
-
-### 문구 (한국어)
-- 다음 금지 표현을 쓰지 않는다: `~의 모든 것`, `완벽한`, `혁신적인`, `새로운 여정`, `한눈에`, `손쉽게`, `지금 바로 시작하세요`, `당신의 꿈을 현실로`.
-- 무엇이든 셋씩 나열하는 습관, 과한 느낌표, 소제목 앞 이모지, `~할 수 있습니다`의 반복을 피한다.
-- 구체적인 숫자·조건·기관명 중심으로 담백하게 적는다.
-
-### 정직성
-- 지어낸 학생 후기, 만족도 %, 누적 파견 인원, 확인되지 않은 제휴 로고를 넣지 않는다.
+- 보라·파랑 그라데이션, 유리 효과(`backdrop-filter`), 부드러운 카드 그림자, 이모지·반짝이 아이콘을 쓰지 않는다.
+- 3열 아이콘 카드 반복, 불필요한 막대 그래프, 장문 설명 문단, 지어낸 통계·후기를 넣지 않는다.
+- 금지 표현(`~의 모든 것`, `완벽한`, `혁신적인`, `새로운 여정`, `한눈에`, `손쉽게`, `지금 바로 시작하세요`, `당신의 꿈을 현실로`)과 `~할 수 있습니다` 반복, 과한 느낌표를 쓰지 않는다.
 
 ---
 
-## 8. 반응형 및 인쇄 동작 (Responsive & Print Behavior)
+## 8. 반응형 및 인쇄 동작 (Responsive & Print)
 
-- **`1440px` (데스크톱)**: 좌측 고정 목차 + 우측 본문 2단 배치, KPI 4열, 차트 2열.
-- **`768px` (태블릿)**: 좌측 목차 숨김, 상단 고정 가로 스크롤 내비게이션 표시, KPI 2열, 선택 버튼 2열.
-- **`375px` (모바일)**: 좌우 여백 `18px`, 문서 제목 `24px`, 본문 `16px`, 가로 오버플로 `0px` 유지(표는 내부 `.table-scroll`에서만 스크롤).
-- **A4 인쇄 / PDF (`@media print`)**: 목차·모바일 내비게이션·버튼 숨김, 영어 5종·일본어 4종 독학 패널과 FAQ 전체를 자동으로 펼쳐 인쇄용 책자 형태로 출력.
-
----
-
-## 9. 에이전트 프롬프트 가이드 (Agent Prompt Guide)
-
-향후 계명문화대학교 글로벌 프로그램 관련 후속 안내 페이지, 오리엔테이션 문서, 모집 공고, A4/A3 인쇄용 포스터를 제작할 때에도 이 `DESIGN.md`를 프로젝트 루트 기준 파일로 지정합니다.
-- 브랜드 색상(`#C8102E` 단일 강조, `#3E4A52` 보조 잉크), `Pretendard` + `keep-all` + `tabular-nums`, 단일 모서리 반경 `4px`, 무그림자·무그라데이션 원칙을 그대로 유지합니다.
+- **`1440px` / `768px` / `375px`**: 모바일에서 가로 오버플로 `0px` 유지(넓은 표만 내부 `.table-scroll`에서 가로 스크롤).
+- **A4 인쇄(`@media print`)**: 버튼과 탭 컨트롤을 숨기고 영어 5종·일본어 4종 비교표와 독학 목록을 모두 펼쳐 인쇄합니다.
